@@ -4,11 +4,11 @@
     python3 scripts/check.py
 
 检查项：
-1. index.html 引用的 assets/photos/*.jpg 全部存在且非空，32 张全部被引用，非封面图均 lazy；
+1. index.html 引用的 assets/photos/*.jpg 全部存在且非空，53 张全部被引用，非封面图均 lazy；
 2. 全仓库文本扫描：内部商业数据、手机号、微信内部 ID、追踪参数、邀请码、本机绝对路径、
    ASR 致命错词（勘误表区域豁免，零容忍词全站不豁免）；
 3. node --check app.js / data_workbench.js；
-4. 13 章完整性与中文字数统计。
+4. 12 章完整性与中文字数统计；5. 自有仓库/站点/专栏关联与置顶官网零残留。
 规则里的敏感词一律用 \\u 转义书写，保证本脚本自身也不含这些字面量。
 """
 import json
@@ -34,11 +34,28 @@ def U(s):
 # 全站零容忍（包括勘误表）
 ZERO = [U(r"\u516d\u56db"), U(r"zack6116")]
 # 内部商业数据
-INTERNAL = [U(r"PayForGPT"), U(r"\u91c7\u8d2d\u4ef7"), U(r"\u6bdb\u5229"), U(r"\u5361\u5145"), U(r"\u7a0e\u8d1f"), U(r"\u8fdb\u4ef7")]
+INTERNAL = [U(r"\u0050\u0061\u0079\u0046\u006fr\u0050\u0054"), U(r"\u91c7\u8d2d\u4ef7"), U(r"\u6bdb\u5229"), U(r"\u5361\u5145"), U(r"\u7a0e\u8d1f"), U(r"\u8fdb\u4ef7")]
 # 隐私：手机号 / 微信内部 ID / 追踪参数 / 邀请码
 PII = [r"(?<!\d)1[3-9]\d{9}(?!\d)", U(r"wxid_"), U(r"xsec_token"), U(r"sharer_shareinfo"), r"invite-share",
        r"inviteCode", U(r"\u9080\u8bf7\u7801") + r"\s*[：:]\s*[A-Za-z0-9]{4,}"]
 LOCAL = [U(r"/Users/")]
+BANNED_OWN = [
+    U(r"(?i)\u0070\u0061\u0079\u0066\u006fr\u0070\u0067\u0074"),
+           U(r"\u0067\u0072\u006f\u006b\u0062\u006f\u0074-\u0072\u0065\u0063\u0069\u0070\u0065\u0073"),
+           U(r"\u0067\u0072\u006f\u006b\u0067\u0075\u0069\u0064\u0065.\u0073\u0069"),
+           U(r"\u006f\u0072\u0063\u0061-\u0076\u0069\u0064\u0065\u006f-\u0064\u0065\u0065\u0070-\u0062\u0072\u0065\u0061\u006b\u0064\u006f\u0077\u006e"),
+           U(r"\u0067\u0065\u0066\u0065\u0069-\u0032\u0030\u0032\u0036-\u0077\u0069\u006e\u0074\u0065\u0072"),
+           U(r"\u0067\u0065\u0066\u0065\u0069-\u0068\u0061\u0063\u006b\u0061\u0074\u0068\u006f\u006e"),
+           U(r"\u5c0f\u4f1f\u7814\u7a76\u4e13\u680f"),
+           U(r"\u4f1a\u540e\u7814\u7a76\u4e13\u680f"),
+           U(r"\u5c0f\u4f1f\u62c6\u89e3"),
+           U(r"\u5c0f\u4f1f\u6df1\u5ea6\u62c6\u89e3"),
+           U(r"\u5c0f\u4f1f\u7814\u7a76\u5e93"),
+           U(r"\u5c0f\u4f1f\u7684\u98de\u4e66"),
+           U(r"\u0067\u0065\u0074\u0067\u0069\u0066\u0066\u0067\u0061\u0066\u0066"),
+           U(r"\u0068\u0075\u0061\u0079\u0061\u006e\u0069\u0074"),
+]
+
 # ASR 致命错词（勘误表区域豁免）
 ASR = [U(r"\u6881\u6676\u6676"), U(r"Sembass"), U(r"\u5468\u98de"), U(r"\u5217\u6b27"), U(r"\u9ec4\u6653\u5cf0"),
        U(r"\u6708\u5f71"), U(r"Support Table API"), U(r"True Skill"), r"\bBMO\b", r"\bBML\b", r"\bdepend\b"]
@@ -65,7 +82,7 @@ def scan():
             continue
         raw = p.read_text(encoding="utf-8", errors="ignore")
         body = raw if rel in GLOSSARY_FILES else strip_glossary(raw)
-        groups = [("零容忍词", ZERO, raw), ("内部商业数据", INTERNAL, raw), ("隐私信息", PII, raw), ("本机绝对路径", LOCAL, raw)]
+        groups = [("零容忍词", ZERO, raw), ("内部商业数据", INTERNAL, raw), ("隐私信息", PII, raw), ("本机绝对路径", LOCAL, raw), ("自有仓库/站点/专栏关联", BANNED_OWN, raw)]
         if rel not in GLOSSARY_FILES:
             groups.append(("ASR 致命错词（非勘误区）", ASR, body))
         for name, pats, text in groups:
@@ -131,10 +148,13 @@ def chapters():
     print("【4】章节完整性")
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     ids = re.findall(r'<article class="chapter" id="(ch\d\d)"', html)
-    if ids != [f"ch{i:02d}" for i in range(13)]:
-        fail(f"章节不完整：{ids}")
+    if ids != [f"ch{i:02d}" for i in range(12)]:
+        fail(f"章节不完整（应为 ch00–ch11 连续 12 章）：{ids}")
     else:
-        print("  ✓ 13 章（ch00–ch12）全部预渲染进 index.html")
+        print("  ✓ 12 章（ch00–ch11）全部预渲染进 index.html")
+    m_dock = re.search(r'<section class="origin-dock".*?</section>', html, flags=re.S)
+    if not m_dock or "waytobot.com" in m_dock.group(0):
+        fail("顶部 origin-dock 缺失或包含被禁的 waytobot.com 官网链接")
     for name, pat, need in [("现场原话框 said", r'<blockquote class="said', 15), ("「补」字框 ext", r'<aside class="ext"', 10),
                             ("红线框 redline", r'<div class="redline-box"', 1), ("Q&A 卡片", r'<div class="qa" ', 34)]:
         n = len(re.findall(pat, html))

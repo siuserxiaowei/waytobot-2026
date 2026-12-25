@@ -4,7 +4,7 @@
     python3 build.py
 
 读取 src/ 下的模板、样式、脚本、章节 Markdown 与数据，输出仓库根目录的
-index.html / styles.css / app.js / data_workbench.js（全部 13 章全文预渲染进 HTML）。
+index.html / styles.css / app.js / data_workbench.js（全部 12 章全文预渲染进 HTML）。
 """
 import html
 import json
@@ -482,9 +482,14 @@ def render_chapter(ch, prev, nxt):
     pager += f'<a class="pg-next" href="#/read/{nxt["id"]}" data-go="{nxt["id"]}"><small>下一章</small>{esc(nxt["short"])}</a>' if nxt else '<a class="pg-next" href="#/workbench"><small>读完了</small>打开行动工作台</a>'
     pager += "</nav>"
     kicker = f'第 {ch["no"]} 章 · <span class="tc">{esc(ch["time"])}</span> · {esc(ch["dur"])}'
+    xbadge = ""
+    if ch.get("x"):
+        xh = ch.get("xh") or ch["x"].rstrip("/").split("/")[-1]
+        xicon = ('<svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>')
+        xbadge = f'<a class="sp-x" href="{attr(ch["x"])}" target="_blank" rel="noopener" title="{attr(xh)}" aria-label="嘉宾官方 X {attr(xh)}">{xicon}{esc(xh)}</a>'
     return (f'<article class="chapter" id="{ch["id"]}" data-ch="{ch["id"]}" data-roles="{" ".join(ch["roles_list"])}" aria-labelledby="{ch["id"]}-title">'
             f'<header class="ch-head"><p class="ch-kicker">{kicker}</p><h2 id="{ch["id"]}-title">{esc(ch["title"])}</h2>'
-            f'<p class="ch-speaker">{esc(ch["speaker"])}</p><div class="ch-roles">{roles}</div></header>'
+            f'<p class="ch-speaker"><span>{esc(ch["speaker"])}</span>{xbadge}</p><div class="ch-roles">{roles}</div></header>'
             f'<div class="prose">{body}</div>{pager}</article>')
 
 
@@ -496,10 +501,10 @@ def render_bento(chs):
             p = PHOTOS[ch["thumb"]]
             thumb = f'<div class="b-thumb"><img src="{p["file"]}" alt="" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async"></div>'
         roles = "".join(f'<span class="role">{ROLE_NAMES[r]}</span>' for r in ch["roles_list"])
-        xstar = '<span class="b-xmas" title="圣诞夜彩蛋">✦</span>' if ch["id"] in ("ch00", "ch05", "ch11") else ""
+        xstar = '<span class="b-xmas" title="圣诞夜彩蛋">✦</span>' if ch["id"] in ("ch00", "ch05", "ch10") else ""
         t0 = ch["time"].split("–")[0].split(" ")[0]
         cards.append(
-            f'<a class="bento{" bento-wide" if ch["id"] in ("ch05", "ch09") else ""}" href="#/read/{ch["id"]}" data-go="{ch["id"]}" data-roles="{" ".join(ch["roles_list"])}">'
+            f'<a class="bento" href="#/read/{ch["id"]}" data-go="{ch["id"]}" data-roles="{" ".join(ch["roles_list"])}">'
             f'{thumb}<div class="b-body"><div class="b-top"><span class="b-no">{ch["no"]}</span><span class="b-time">{esc(t0 if re.match(r"^\d", t0) else ch["time"])}</span></div>'
             f'<h3>{esc(ch["short"])}{xstar}</h3><p class="b-speaker">{esc(ch["speaker"])}</p><p class="b-hook">{esc(ch["hook"])}</p>'
             f'<div class="b-roles">{roles}</div><div class="b-foot"><span class="b-metric">{esc(ch["metric"])}</span><span class="b-go">精读 →</span></div></div></a>')
@@ -529,8 +534,8 @@ def visible_text(h):
 
 def main():
     chs = load_chapters()
-    if len(chs) != 13:
-        sys.exit(f"章节数应为 13，实际 {len(chs)}")
+    if len(chs) != 12 or [c["id"] for c in chs] != [f"ch{i:02d}" for i in range(12)]:
+        sys.exit(f"章节应为 ch00–ch11 连续 12 章，实际 {[c['id'] for c in chs]}")
     arts = []
     for i, ch in enumerate(chs):
         arts.append(render_chapter(ch, chs[i - 1] if i else None, chs[i + 1] if i + 1 < len(chs) else None))
@@ -567,7 +572,7 @@ def main():
         n = cjk(visible_text(a))
         chap_total += n
         print(f"  {ch['id']} {n:>6,} 字 · 小节 {len(ch['toc']):>2} · {ch['short']}")
-    print(f"13 章正文合计：{chap_total:,} 字（CJK 汉字计数）")
+    print(f"12 章正文合计：{chap_total:,} 字（CJK 汉字计数）")
     print(f"index.html 全部可见中文：{total:,} 字")
     print(f"实拍图引用：{len(set(USED_PHOTOS))} / {len(PHOTOS)} 张" + (f"，未引用：{missing}" if missing else "，全部引用"))
     if missing:

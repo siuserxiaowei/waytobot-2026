@@ -108,7 +108,7 @@
     var rNav = $('a[data-view-link="reader"]');
     if (rNav) rNav.setAttribute("href", "#/read/" + id);
     store.set("last", id);
-    setNav(id === "ch11" || id === "ch12" ? "qa" : "reader");
+    setNav(id === "ch10" || id === "ch11" ? "qa" : "reader");
     refreshTocLinks();
     updateTocActive(true);
     return el;
@@ -226,7 +226,7 @@
         return '<li><a href="#' + esc(a.getAttribute("data-sec")) + '" data-sec="' + esc(a.getAttribute("data-sec")) + '">' + esc(a.textContent) + "</a></li>";
       }).join("") + "</ol>";
     }
-    html += '<p class="tdd-label">全部 13 章</p><div class="tdd-chs">' + $$(".rail-list .rail-link").map(function (a) {
+    html += '<p class="tdd-label">全部 ' + $$(".rail-list .rail-link").length + ' 章</p><div class="tdd-chs">' + $$(".rail-list .rail-link").map(function (a) {
       var cid = a.getAttribute("data-go");
       var titleNode = a.childNodes[a.childNodes.length - 1];
       return '<a href="' + esc(a.getAttribute("href")) + '" data-ch-go="' + esc(cid) + '"' + (cid === current.id ? ' class="is-current"' : "") + '><span>' + esc((a.querySelector("span") || {}).textContent || "") + "</span>" + esc(titleNode ? titleNode.textContent : a.textContent) + "</a>";
@@ -412,7 +412,7 @@
     var q = si.value.trim().toLowerCase();
     sel = -1; sr._hits = [];
     si.removeAttribute("aria-activedescendant");
-    if (!q) { sr.innerHTML = '<li class="sm-empty">输入关键词，搜索全部 13 章正文、问答与勘误词典。快捷键：/ 打开，Esc 关闭，↑↓ 选择，回车跳转。</li>'; return; }
+    if (!q) { sr.innerHTML = '<li class="sm-empty">输入关键词，搜索全部 ' + chapters.length + ' 章正文、问答与勘误词典。快捷键：/ 打开，Esc 关闭，↑↓ 选择，回车跳转。</li>'; return; }
     var terms = q.split(/\s+/).filter(Boolean);
     var hits = [], seen = {};
     for (var i = 0; i < index.length && hits.length < 40; i++) {
