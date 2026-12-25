@@ -71,9 +71,14 @@
   syncSnow();
 
   /* ---------------- 弹层与滚动锁 ---------------- */
-  var lb = $("#lightbox"), sm = $("#search-modal"), td = $("#toc-drawer"), tBackdrop = $("#toc-backdrop");
+  var lb = $("#lightbox"), sm = $("#search-modal"), td = $("#toc-drawer"), tBackdrop = $("#toc-backdrop"), backTop = $("#back-top");
   function anyOpen() { return (lb && !lb.hidden) || (sm && !sm.hidden) || (td && !td.hidden); }
-  function syncBodyLock() { document.body.style.overflow = anyOpen() ? "hidden" : ""; }
+  function syncBodyLock() {
+    var open = anyOpen();
+    document.documentElement.classList.toggle("is-locked", open);
+    document.body.style.overflow = open ? "hidden" : "";
+    if (backTop && open) backTop.hidden = true;
+  }
 
   /* ---------------- 视图路由 ---------------- */
   var views = $$(".view");
@@ -101,8 +106,13 @@
       var on = c.getAttribute("data-go") === id;
       c.classList.toggle("is-current", on);
       if (on) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
-      if (on && c.parentNode && c.parentNode.scrollWidth > c.parentNode.clientWidth) {
-        c.parentNode.scrollLeft = Math.max(0, c.offsetLeft - c.parentNode.clientWidth / 2 + c.offsetWidth / 2);
+      if (on && c.parentNode) {
+        requestAnimationFrame(function () {
+          var p = c.parentNode;
+          if (p && p.scrollWidth > p.clientWidth) {
+            p.scrollLeft = Math.max(0, c.offsetLeft - p.clientWidth / 2 + c.offsetWidth / 2);
+          }
+        });
       }
     });
     var rNav = $('a[data-view-link="reader"]');
@@ -123,7 +133,7 @@
     var h = decodeURIComponent(location.hash || "");
     var m;
     if (!h || h === "#" || h === "#/overview" || h === "#/") { showView("overview"); setNav("overview"); if (!pendingEl) window.scrollTo(0, 0); afterRouteScroll(); return; }
-    if (h === "#/workbench") { showView("workbench"); setNav("workbench"); if (!pendingEl) window.scrollTo(0, 0); afterRouteScroll(); return; }
+    if (h === "#/workbench" || h === "#/tools") { showView("workbench"); setNav("workbench"); if (!pendingEl) window.scrollTo(0, 0); afterRouteScroll(); return; }
     if ((m = h.match(/^#\/read\/(ch\d\d)$/))) { showView("reader"); showChapter(m[1]); if (!pendingEl) window.scrollTo(0, 0); afterRouteScroll(); return; }
     if ((m = h.match(/^#(ch\d\d)(-s\d+)?$/))) {
       showView("reader"); showChapter(m[1]);
@@ -137,7 +147,8 @@
       if (tt) requestAnimationFrame(function () { tt.scrollIntoView({ block: "start" }); });
       return;
     }
-    if (h === "#/read") { showView("reader"); showChapter(store.get("last", "ch00")); window.scrollTo(0, 0); }
+    if (h === "#/read") { showView("reader"); showChapter(store.get("last", "ch00")); window.scrollTo(0, 0); afterRouteScroll(); return; }
+    showView("overview"); setNav("overview"); if (!pendingEl) window.scrollTo(0, 0); afterRouteScroll();
   }
   function afterRouteScroll() {
     if (pendingEl) {
@@ -205,7 +216,12 @@
       p = max > 0 ? window.scrollY / max : 0;
     }
     if (bar) bar.style.width = (p * 100).toFixed(2) + "%";
+    if (backTop) backTop.hidden = anyOpen() || window.scrollY < 520;
   }
+  if (backTop) backTop.addEventListener("click", function () {
+    var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" });
+  });
   function scheduleScroll() {
     if (ticking) return;
     ticking = true;
@@ -770,8 +786,8 @@
 
   /* ---------------- 圣诞夜嘉宾星树（彩球金句浮卡） ---------------- */
   (function () {
-    var scene = $("#tree-scene"), pop = $("#tree-pop");
-    if (!scene || !pop) return;
+    var scene = $("#tree-scene"), pop = $("#tree-pop"), card = scene && scene.closest(".tree-card");
+    if (!scene || !pop || !card) return;
     var nameEl = $("#tp-name"), tcEl = $("#tp-tc"), qEl = $("#tp-q"), goEl = $("#tp-go");
     var G = [
       { name: "梁津晶", ch: "ch01", tc: "00:20:55–00:28:19", q: "「连续、可共享的任务交给 Bot，1 小时内要频繁互动的交给 Workspace。」" },
@@ -784,18 +800,24 @@
       { name: "Weilian", ch: "ch08", tc: "02:58:37", q: "「我们两个人中间的这个存在纯粹是多余的，而且我们的传话会导致信息的失真。」" }
     ];
     var btns = $$(".bauble", scene), pinnedBi = -1, viewBi = -1;
+    function isMobilePop() { return window.innerWidth <= 720; }
     function placePop(btn) {
-      var sr = scene.getBoundingClientRect(), br = btn.getBoundingClientRect();
+      if (isMobilePop()) {
+        pop.style.top = "";
+        pop.style.left = "";
+        return;
+      }
+      var cr = card.getBoundingClientRect(), sr = scene.getBoundingClientRect(), br = btn.getBoundingClientRect();
       var ph = pop.offsetHeight;
       var above = br.top - sr.top - ph - 10;
-      var top = above >= 4 ? above : (br.bottom - sr.top + 10);
+      var topInScene = above >= 4 ? above : (br.bottom - sr.top + 10);
       var maxTop = Math.max(4, sr.height - ph - 4);
-      top = Math.min(Math.max(4, top), maxTop);
+      topInScene = Math.min(Math.max(4, topInScene), maxTop);
       var w = pop.offsetWidth;
-      var left = br.left - sr.left + br.width / 2 - w / 2;
-      left = Math.min(Math.max(8, left), Math.max(8, sr.width - w - 8));
-      pop.style.top = Math.round(top) + "px";
-      pop.style.left = Math.round(left) + "px";
+      var leftInScene = br.left - sr.left + br.width / 2 - w / 2;
+      leftInScene = Math.min(Math.max(8, leftInScene), Math.max(8, sr.width - w - 8));
+      pop.style.top = Math.round((sr.top - cr.top) + topInScene) + "px";
+      pop.style.left = Math.round((sr.left - cr.left) + leftInScene) + "px";
     }
     function render(i, activeBi) {
       var g = G[i]; if (!g) return;
@@ -816,23 +838,23 @@
     function closePop(restoreFocus) {
       pinnedBi = -1; viewBi = -1; pop.hidden = true;
       btns.forEach(function (b) { b.classList.remove("is-active"); b.setAttribute("aria-expanded", "false"); });
-      if (restoreFocus !== false && document.activeElement && scene.contains(document.activeElement)) focusEl(btns[0]);
+      if (restoreFocus !== false && document.activeElement && card.contains(document.activeElement)) focusEl(btns[0]);
     }
     btns.forEach(function (b, i) {
-      b.addEventListener("mouseenter", function () { if (window.matchMedia && matchMedia("(hover:hover)").matches) render(i, i); });
-      b.addEventListener("focus", function () { if (pinnedBi < 0) render(i, i); });
+      b.addEventListener("mouseenter", function () { if (!isMobilePop() && window.matchMedia && matchMedia("(hover:hover)").matches) render(i, i); });
+      b.addEventListener("focus", function () { if (pinnedBi < 0 && !isMobilePop()) render(i, i); });
       b.addEventListener("click", function (e) {
         e.stopPropagation();
         if (pinnedBi === i) { var ch = G[i].ch; closePop(false); location.hash = "#/read/" + ch; }
         else { pinnedBi = i; render(i, i); }
       });
     });
-    scene.addEventListener("mouseleave", function () {
-      if (window.matchMedia && !matchMedia("(hover:hover)").matches) return;
+    card.addEventListener("mouseleave", function () {
+      if (isMobilePop() || (window.matchMedia && !matchMedia("(hover:hover)").matches)) return;
       if (pinnedBi >= 0) render(pinnedBi, pinnedBi); else closePop(false);
     });
-    scene.addEventListener("focusout", function (e) {
-      if (pinnedBi < 0 && !scene.contains(e.relatedTarget)) closePop(false);
+    card.addEventListener("focusout", function (e) {
+      if (pinnedBi < 0 && !card.contains(e.relatedTarget)) closePop(false);
     });
     $(".tp-close", pop).addEventListener("click", function (e) {
       e.stopPropagation();
@@ -841,13 +863,16 @@
     });
     goEl.addEventListener("click", function () { closePop(false); });
     document.addEventListener("click", function (e) {
-      if (pinnedBi >= 0 && !pop.hidden && !scene.contains(e.target)) closePop(false);
+      if (pinnedBi >= 0 && !pop.hidden && !card.contains(e.target)) closePop(false);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !pop.hidden && (lb.hidden && sm.hidden && (!td || td.hidden))) {
         e.stopPropagation(); closePop(false); focusEl(btns[viewBi >= 0 ? viewBi : 0]);
       }
     }, true);
+    window.addEventListener("resize", function () {
+      if (!pop.hidden && viewBi >= 0 && btns[viewBi]) placePop(btns[viewBi]);
+    });
     window.addEventListener("hashchange", function () { if (!pop.hidden) closePop(false); });
   })();
 
