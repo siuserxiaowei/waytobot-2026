@@ -44,14 +44,14 @@
   /* ---------------- 主题 ---------------- */
   var THEME_COLOR = { light: "#FAF8F3", sepia: "#F3EBDC", dark: "#0D1020" };
   function setTheme(t) {
-    if (!THEME_COLOR[t]) t = "light";
+    if (!THEME_COLOR[t]) t = "dark";
     document.documentElement.setAttribute("data-theme", t);
     try { localStorage.setItem(KEY + "theme", t); } catch (e) {}
     var m = $('meta[name="theme-color"]'); if (m) m.setAttribute("content", THEME_COLOR[t]);
     $$("[data-theme-set]").forEach(function (b) { var on = b.getAttribute("data-theme-set") === t; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
   }
   $$("[data-theme-set]").forEach(function (b) { b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-set")); }); });
-  setTheme(document.documentElement.getAttribute("data-theme") || "light");
+  setTheme(document.documentElement.getAttribute("data-theme") || "dark");
 
   /* ---------------- 圣诞夜微雪开关 ---------------- */
   var snowBtn = $("#snow-toggle");
@@ -365,7 +365,8 @@
   }
   function lbOpen(i) { lbLastFocus = document.activeElement; lbShow(i); lb.hidden = false; syncBodyLock(); focusEl($(".lb-close", lb)); }
   function lbClose() { if (!lb || lb.hidden) return; lb.hidden = true; syncBodyLock(); focusEl(lbLastFocus); }
-  shots.forEach(function (b, i) { b.addEventListener("click", function () { lbOpen(i); }); });
+  function idxByPid(pid) { for (var i = 0; i < shots.length; i++) if (shots[i].getAttribute("data-lb") === pid) return i; return 0; }
+  $$("[data-lb]").forEach(function (b) { b.addEventListener("click", function () { lbOpen(idxByPid(b.getAttribute("data-lb"))); }); });
   if (lb) {
     $(".lb-close", lb).addEventListener("click", lbClose);
     $(".lb-prev", lb).addEventListener("click", function () { lbShow(idx - 1); });
@@ -765,6 +766,169 @@
         if (!card.querySelector(".pr-done")) card.insertAdjacentHTML("afterbegin", '<span class="pr-done">已复制</span>');
       }, function () { flashBtn(b, "复制失败"); });
     });
+  })();
+
+  /* ---------------- 圣诞夜嘉宾星树（彩球金句浮卡） ---------------- */
+  (function () {
+    var scene = $("#tree-scene"), pop = $("#tree-pop");
+    if (!scene || !pop) return;
+    var nameEl = $("#tp-name"), tcEl = $("#tp-tc"), qEl = $("#tp-q"), goEl = $("#tp-go");
+    var G = [
+      { name: "梁津晶", ch: "ch01", tc: "00:20:55–00:28:19", q: "「连续、可共享的任务交给 Bot，1 小时内要频繁互动的交给 Workspace。」" },
+      { name: "黄小木", ch: "ch02", tc: "00:46:13", q: "「没有人希望自己的财务数据会被腾讯或者是字节知道。」" },
+      { name: "许嘉杰", ch: "ch03", tc: "00:58:50", q: "「你不可能让 AI 去帮你挨骂。」" },
+      { name: "吴林婉", ch: "ch04", tc: "01:06:06", q: "「我们这个叫赛博泡啊。」" },
+      { name: "哥飞", ch: "ch05", tc: "01:41:51", q: "「决策不要停下来等我」" },
+      { name: "言萧凡", ch: "ch06", tc: "02:09:25–02:15:53", q: "「改动的原因在之前的记忆里。」" },
+      { name: "Zack", ch: "ch07", tc: "02:30:44–02:31:43", q: "「在高速上面一路开着自驾，就跟我的 Bot 聊天」" },
+      { name: "Weilian", ch: "ch08", tc: "02:58:37", q: "「我们两个人中间的这个存在纯粹是多余的，而且我们的传话会导致信息的失真。」" }
+    ];
+    var btns = $$(".bauble", scene), pinnedBi = -1, viewBi = -1;
+    function placePop(btn) {
+      var sr = scene.getBoundingClientRect(), br = btn.getBoundingClientRect();
+      var ph = pop.offsetHeight;
+      var above = br.top - sr.top - ph - 10;
+      var top = above >= 4 ? above : (br.bottom - sr.top + 10);
+      var maxTop = Math.max(4, sr.height - ph - 4);
+      top = Math.min(Math.max(4, top), maxTop);
+      var w = pop.offsetWidth;
+      var left = br.left - sr.left + br.width / 2 - w / 2;
+      left = Math.min(Math.max(8, left), Math.max(8, sr.width - w - 8));
+      pop.style.top = Math.round(top) + "px";
+      pop.style.left = Math.round(left) + "px";
+    }
+    function render(i, activeBi) {
+      var g = G[i]; if (!g) return;
+      viewBi = i;
+      nameEl.textContent = g.name;
+      tcEl.textContent = g.tc;
+      qEl.textContent = g.q;
+      goEl.setAttribute("href", "#/read/" + g.ch);
+      goEl.textContent = "精读 " + g.name + " 的章节 →";
+      pop.hidden = false;
+      if (activeBi != null && btns[activeBi]) placePop(btns[activeBi]);
+      btns.forEach(function (b, bi) {
+        var on = bi === activeBi;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-expanded", on && pinnedBi >= 0 ? "true" : "false");
+      });
+    }
+    function closePop(restoreFocus) {
+      pinnedBi = -1; viewBi = -1; pop.hidden = true;
+      btns.forEach(function (b) { b.classList.remove("is-active"); b.setAttribute("aria-expanded", "false"); });
+      if (restoreFocus !== false && document.activeElement && scene.contains(document.activeElement)) focusEl(btns[0]);
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener("mouseenter", function () { if (window.matchMedia && matchMedia("(hover:hover)").matches) render(i, i); });
+      b.addEventListener("focus", function () { if (pinnedBi < 0) render(i, i); });
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (pinnedBi === i) { var ch = G[i].ch; closePop(false); location.hash = "#/read/" + ch; }
+        else { pinnedBi = i; render(i, i); }
+      });
+    });
+    scene.addEventListener("mouseleave", function () {
+      if (window.matchMedia && !matchMedia("(hover:hover)").matches) return;
+      if (pinnedBi >= 0) render(pinnedBi, pinnedBi); else closePop(false);
+    });
+    scene.addEventListener("focusout", function (e) {
+      if (pinnedBi < 0 && !scene.contains(e.relatedTarget)) closePop(false);
+    });
+    $(".tp-close", pop).addEventListener("click", function (e) {
+      e.stopPropagation();
+      var prev = viewBi >= 0 ? viewBi : 0;
+      closePop(false); focusEl(btns[prev]);
+    });
+    goEl.addEventListener("click", function () { closePop(false); });
+    document.addEventListener("click", function (e) {
+      if (pinnedBi >= 0 && !pop.hidden && !scene.contains(e.target)) closePop(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !pop.hidden && (lb.hidden && sm.hidden && (!td || td.hidden))) {
+        e.stopPropagation(); closePop(false); focusEl(btns[viewBi >= 0 ? viewBi : 0]);
+      }
+    }, true);
+    window.addEventListener("hashchange", function () { if (!pop.hidden) closePop(false); });
+  })();
+
+  /* ---------------- 八音盒圣诞旋律（Web Audio 原生合成，默认关闭） ---------------- */
+  (function () {
+    var btn = $("#music-toggle");
+    if (!btn) return;
+    var actx = null, master = null, timer = null, playing = false;
+    function freq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    // 《Jingle Bells》副歌公开领域旋律（MIDI 音高, 拍数；0 为休止）
+    var NOTES = [
+      [64, .5], [64, .5], [64, 1], [64, .5], [64, .5], [64, 1], [64, .5], [67, .5], [60, .75], [62, .25], [64, 1.75], [0, .35],
+      [65, .5], [65, .5], [65, .5], [65, .5], [65, .5], [64, .5], [64, .5], [67, .5], [67, .5], [65, .5], [62, .5], [60, 2.2]
+    ];
+    var BEAT = 0.42;
+    function makeReverb(ctx) {
+      var len = Math.floor(ctx.sampleRate * 1.4), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (var c = 0; c < 2; c++) {
+        var d = buf.getChannelData(c);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8);
+      }
+      var conv = ctx.createConvolver(); conv.buffer = buf; return conv;
+    }
+    function scheduleMelody(ctx, out, t0) {
+      var t = t0 + 0.06, total = 0;
+      NOTES.forEach(function (nd) {
+        var dur = nd[1] * BEAT; total += dur;
+        if (nd[0] === 0) { t += dur; return; }
+        var f = freq(nd[0]);
+        var o1 = ctx.createOscillator(), g1 = ctx.createGain();
+        o1.type = "sine"; o1.frequency.value = f;
+        g1.gain.setValueAtTime(0.0001, t);
+        g1.gain.linearRampToValueAtTime(0.14, t + 0.008);
+        g1.gain.exponentialRampToValueAtTime(0.0008, t + 1.35);
+        o1.connect(g1); g1.connect(out); o1.start(t); o1.stop(t + 1.4);
+        var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.type = "sine"; o2.frequency.value = f * 3;
+        g2.gain.setValueAtTime(0.0001, t);
+        g2.gain.linearRampToValueAtTime(0.032, t + 0.004);
+        g2.gain.exponentialRampToValueAtTime(0.0005, t + 0.32);
+        o2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t + 0.36);
+        t += dur;
+      });
+      return total;
+    }
+    function stopMusic() {
+      playing = false; btn.setAttribute("aria-pressed", "false");
+      if (timer) { clearTimeout(timer); timer = null; }
+      var ctx = actx, m = master;
+      actx = null; master = null;
+      if (ctx && m) {
+        try {
+          m.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
+          setTimeout(function () { ctx.close().catch(function () {}); }, 350);
+        } catch (e) {}
+      }
+    }
+    function startMusic() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { btn.title = "当前浏览器不支持 Web Audio 音频合成"; return; }
+      try {
+        var ctx = new AC(); actx = ctx;
+        master = ctx.createGain(); master.gain.value = 0.85;
+        var dry = ctx.createGain(); dry.gain.value = 0.78;
+        var wet = ctx.createGain(); wet.gain.value = 0.3;
+        var rev = makeReverb(ctx);
+        master.connect(dry); dry.connect(ctx.destination);
+        master.connect(rev); rev.connect(wet); wet.connect(ctx.destination);
+        if (ctx.state === "suspended") ctx.resume();
+        var out = master;
+        function loop() {
+          if (!playing || actx !== ctx) return;
+          var dur = scheduleMelody(ctx, out, ctx.currentTime);
+          timer = setTimeout(loop, (dur + 1.6) * 1000);
+        }
+        playing = true; btn.setAttribute("aria-pressed", "true");
+        loop();
+      } catch (e) { stopMusic(); }
+    }
+    btn.addEventListener("click", function () { if (playing) stopMusic(); else startMusic(); });
+    window.addEventListener("pagehide", function () { if (playing) stopMusic(); });
   })();
 
   onScroll();
