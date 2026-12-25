@@ -1,0 +1,72 @@
+[
+ {
+  "wrong": "周飞（章节标题人名）",
+  "right": "**哥飞**",
+  "note": "「个人 Agent 工作流搭建与实践」实为哥飞分享。"
+ },
+ {
+  "wrong": "列欧（章节标题人名）",
+  "right": "**言萧凡**",
+  "note": "来源为 ASR「言萧凡/友义」的二次误猜。"
+ },
+ {
+  "wrong": "Root One / Rootone",
+  "right": "**RouterOne**",
+  "note": "云端模型 API 网关；本地工作台为 **RouterAgents**。"
+ },
+ {
+  "wrong": "Jack（章节标题人名）",
+  "right": "**Zack（扎克）**",
+  "note": "「跨境电商中的 Personal Agent 落地」主讲人是 Zack。"
+ },
+ {
+  "wrong": "黄晓峰（章节标题人名）",
+  "right": "**黄小木**",
+  "note": "嘉宾 2 正名黄小木。"
+ },
+ {
+  "wrong": "WaytoBall",
+  "right": "**WayToBot**",
+  "note": "主办方名称。"
+ },
+ {
+  "wrong": "Xiaoliao（虾聊拼音混写）/ 正文混用拼音",
+  "right": "**虾聊 ClawdChat**",
+  "note": "`Xiaoliao` 是「虾聊」拼音，正式产品名应写中文或 ClawdChat，勿与英文名混排。"
+ },
+ {
+  "wrong": "Robots / Robot（列举 Agent 或搜热点处）",
+  "right": "**Grok Bot**",
+  "note": "原话为 Grok Bot（ASR Robot/Grobot 被纪要写成 Robots）。"
+ },
+ {
+  "wrong": "Jack「选择 Claude Code 搭底座」",
+  "right": "**Grok Bot 搭 12 个 Bot 底座**",
+  "note": "与 Zack 台上原话直接矛盾，属 AI 摘要臆造。"
+ },
+ {
+  "wrong": "「让 AI 驾驭 AI：Claude Code 操作 Codex 账号」",
+  "right": "**Grok Bot 操作 Codex 账号**",
+  "note": "台上主语是 Grok Bot（订阅 100 刀调用 200 刀 Codex）。"
+ },
+ {
+  "wrong": "本地消融模型「如月影」",
+  "right": "**消融模型 / 越狱模型（无「月影」一词）**",
+  "note": "黄小木原话未提任何「月影」模型，严禁保留该词。"
+ },
+ {
+  "wrong": "二创「True Skill」",
+  "right": "**「秋之 skill」**（对标博主「秋子 2046」）",
+  "note": "来源为口播「秋之 skill」被误听。"
+ },
+ {
+  "wrong": "「Support Table API」",
+  "right": "**PayPal 退款 API**",
+  "note": "原话 ASR `supported paypal 的 API` 被纪要二次误扩。"
+ },
+ {
+  "wrong": "公众号「天蓝AI系统」",
+  "right": "**疑为「天蓝 AI 启航」**（原声 ASR 作「天达 AI 启航」）",
+  "note": "蓝哥 `03:42:35` 口述公众号名，未完全确认前不放链接。"
+ }
+]

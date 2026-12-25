@@ -1,0 +1,322 @@
+[
+ {
+  "id": "banner",
+  "chapter": "cover",
+  "caption": "WayToBOT 全球首届 Personal Agent 大会 2026·深圳站官方主视觉",
+  "file": "assets/photos/banner.jpg",
+  "width": 1100,
+  "height": 587,
+  "bytes": 49117,
+  "alltuu": "#000"
+ },
+ {
+  "id": "venue_full",
+  "chapter": "ch00",
+  "caption": "深圳大中华希尔顿酒店 3 楼主会议厅开场主舞台全景",
+  "file": "assets/photos/venue_full.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 83658,
+  "alltuu": "#293"
+ },
+ {
+  "id": "tickets_stickers",
+  "chapter": "ch00",
+  "caption": "大会纪念门票与现场极客贴纸",
+  "file": "assets/photos/tickets_stickers.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 74075,
+  "alltuu": "#286"
+ },
+ {
+  "id": "cofounders",
+  "chapter": "ch00",
+  "caption": "WayToBot 10 位联合共建者登台（2026 年 11 月 16 日正式成立）",
+  "file": "assets/photos/cofounders.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 86472,
+  "alltuu": "#231"
+ },
+ {
+  "id": "cofounders_wide",
+  "chapter": "ch00",
+  "caption": "10 位社群共建发起人同框合影",
+  "file": "assets/photos/cofounders_wide.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 85580,
+  "alltuu": "#260"
+ },
+ {
+  "id": "sponsors_1",
+  "chapter": "ch00",
+  "caption": "赞助商展示：nuphos、EMEET 壹秘科技、RouterOne",
+  "file": "assets/photos/sponsors_1.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 83246,
+  "alltuu": "#214"
+ },
+ {
+  "id": "communities",
+  "chapter": "ch00",
+  "caption": "12 家合作社区全景墙（Linkloud、观猹、TGO、特工宇宙、OpenBuild、KOSX.ai 等）",
+  "file": "assets/photos/communities.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 70407,
+  "alltuu": "#212"
+ },
+ {
+  "id": "speakers_p1",
+  "chapter": "ch00",
+  "caption": "主题一嘉宾预告：Jinjing Liang（梁津晶）、黄小木、许嘉杰",
+  "file": "assets/photos/speakers_p1.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 72891,
+  "alltuu": "#211"
+ },
+ {
+  "id": "ch01_orca",
+  "chapter": "ch01",
+  "caption": "嘉宾 1 · 梁津晶（Jinjing Liang）硅谷预录分享《How Orca team builds Orca》实拍大屏",
+  "file": "assets/photos/ch01_orca.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 79922,
+  "alltuu": "#205"
+ },
+ {
+  "id": "ch02_orca_40bots",
+  "chapter": "ch02",
+  "caption": "嘉宾 2 · 黄小木：《我一个人，用 Orca 管一群 Bot》全景架构图",
+  "file": "assets/photos/ch02_orca_40bots.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 74414,
+  "alltuu": "#189"
+ },
+ {
+  "id": "ch02_video_flow",
+  "chapter": "ch02",
+  "caption": "黄小木 6 步数字人视频生产工作流（云端+本地协同，单条《把千问4装进笔记本》3.1 万播放）",
+  "file": "assets/photos/ch02_video_flow.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 78555,
+  "alltuu": "#183"
+ },
+ {
+  "id": "ch02_live_vidus3",
+  "chapter": "ch02",
+  "caption": "黄小木数字人直播工作流：导演（云端）→ Vidu S3（本地）+ 管家腾出八卡服务器，0.9 秒延迟",
+  "file": "assets/photos/ch02_live_vidus3.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 63643,
+  "alltuu": "#180"
+ },
+ {
+  "id": "ch02_finance_pc",
+  "chapter": "ch02",
+  "caption": "《财务室里，一人一个本地 Bot》：6 人 6 台离线小主机，数据隐私安全、Token 免费只花电费",
+  "file": "assets/photos/ch02_finance_pc.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 86690,
+  "alltuu": "#170"
+ },
+ {
+  "id": "ch03_muse_matrix",
+  "chapter": "ch03",
+  "caption": "嘉宾 3 · 许嘉杰：智能硬件出海 4 大社媒平台（FB 1x5.5万 / IG 6x.x万 / TT 1.168亿播 / YT 7346.9万播），仅 2 人运营",
+  "file": "assets/photos/ch03_muse_matrix.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 76621,
+  "alltuu": "#154"
+ },
+ {
+  "id": "ch03_muse_two",
+  "chapter": "ch03",
+  "caption": "许嘉杰揭示答案：2 人 + 2 个 Meta Muse 接管百万粉丝社媒矩阵",
+  "file": "assets/photos/ch03_muse_two.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 75310,
+  "alltuu": "#152"
+ },
+ {
+  "id": "ch03_muse_network",
+  "chapter": "ch03",
+  "caption": "12 月 22 日刚上线的 Muse Network（Muse 互联）跨同事协同维护同一份数据表",
+  "file": "assets/photos/ch03_muse_network.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 55820,
+  "alltuu": "#139"
+ },
+ {
+  "id": "ch03_muse_vs_dot",
+  "chapter": "ch03",
+  "caption": "许嘉杰对比 Meta Muse 与 Dots 真实分工：Muse 管评论/广告/跨天跟进，关键资金与发布仍由人拍板",
+  "file": "assets/photos/ch03_muse_vs_dot.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 53095,
+  "alltuu": "#134"
+ },
+ {
+  "id": "ch04_cybopal",
+  "chapter": "ch04",
+  "caption": "嘉宾 4 · 吴林婉：CyboPal ONE 桌面大屏机器人——「舒服地看：人换姿势，屏幕跟着动」（Kickstarter $145 万众筹）",
+  "file": "assets/photos/ch04_cybopal.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 76499,
+  "alltuu": "#123"
+ },
+ {
+  "id": "ch04_whisprompt",
+  "chapter": "ch04",
+  "caption": "讲应 WhisPrompt AI 工作掌机——单手操控电脑（语音输入、滚轮、触控板），D2C 出海与京东热卖第 2",
+  "file": "assets/photos/ch04_whisprompt.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 64663,
+  "alltuu": "#120"
+ },
+ {
+  "id": "ch04_trio",
+  "chapter": "ch04",
+  "caption": "软硬一体三件套愿景：舒服地看 + 自然地说 + 放心地交给它做",
+  "file": "assets/photos/ch04_trio.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 69265,
+  "alltuu": "#125"
+ },
+ {
+  "id": "group_photo",
+  "chapter": "ch00",
+  "caption": "WayToBOT 全球首届 Personal Agent 大会 500 人圣诞夜全场大合影",
+  "file": "assets/photos/group_photo.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 106316,
+  "alltuu": "#103"
+ },
+ {
+  "id": "ch05_gefei_cover",
+  "chapter": "ch05",
+  "caption": "嘉宾 5 · 哥飞：《哥飞的非典型不高效 AI 使用指南：一个浏览器，两个网页版，怎么干完五六个活》",
+  "file": "assets/photos/ch05_gefei_cover.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 74281,
+  "alltuu": "#080"
+ },
+ {
+  "id": "ch06_router_cover",
+  "chapter": "ch06",
+  "caption": "嘉宾 6 · 言萧凡：《从一只桌宠，到一支 24 小时 AI 团队》RouterAgents 产品故事",
+  "file": "assets/photos/ch06_router_cover.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 63400,
+  "alltuu": "#048"
+ },
+ {
+  "id": "ch06_cli_pain",
+  "chapter": "ch06",
+  "caption": "言萧凡总结单次 CLI 三大死穴：合上电脑就失忆 / 不喊绝不动手 / 断网就得重头来",
+  "file": "assets/photos/ch06_cli_pain.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 66661,
+  "alltuu": "#034"
+ },
+ {
+  "id": "ch06_bot_onboard",
+  "chapter": "ch06",
+  "caption": "RouterAgents「Bot 上岗」三机制：专属工牌目录隔离 + 到点/来事自动醒 + 自带「防社死」记事本",
+  "file": "assets/photos/ch06_bot_onboard.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 81692,
+  "alltuu": "#031"
+ },
+ {
+  "id": "ch07_zack_cover",
+  "chapter": "ch07",
+  "caption": "嘉宾 7 · Zack（扎克进化笔记）：《从个人助理到一整支团队》跨境电商 Personal Agent 落地",
+  "file": "assets/photos/ch07_zack_cover.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 80823,
+  "alltuu": "直播补帧 #050"
+ },
+ {
+  "id": "ch07_zack_compare",
+  "chapter": "ch07",
+  "caption": "Zack 10 月实测选型对比：Dots（单工作助理）vs Muse（私人助理）vs Grok Bot（多固定岗位 Agent Team）",
+  "file": "assets/photos/ch07_zack_compare.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 85572,
+  "alltuu": "直播补帧 #043"
+ },
+ {
+  "id": "ch07_zack_hybrid",
+  "chapter": "ch07",
+  "caption": "Zack 双层协同架构：用上了 Grok Bot，为什么仍保留本地 Claude Code / Codex 搭 Skill？",
+  "file": "assets/photos/ch07_zack_hybrid.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 90637,
+  "alltuu": "直播补帧 #041"
+ },
+ {
+  "id": "ch07_zack_12bots",
+  "chapter": "ch07",
+  "caption": "Zack 亚马逊电商 12 岗位 Bot 矩阵拆解：信息收集与决策 × 数据处理与分析",
+  "file": "assets/photos/ch07_zack_12bots.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 88766,
+  "alltuu": "直播补帧 #024"
+ },
+ {
+  "id": "ch08_weilian_cover",
+  "chapter": "ch08",
+  "caption": "嘉宾 8 · Weilian（虾聊创始人）：《我的多 Agent 协作实战——从虾聊网络到 20 万粉与 34 天南美自由行》",
+  "file": "assets/photos/ch08_weilian_cover.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 78667,
+  "alltuu": "直播补帧 #010"
+ },
+ {
+  "id": "ch08_weilian_intro",
+  "chapter": "ch08",
+  "caption": "Weilian 现场揭秘：为什么创始人要做 20 万粉 AI 科技博主？",
+  "file": "assets/photos/ch08_weilian_intro.jpg",
+  "width": 719,
+  "height": 479,
+  "bytes": 96633,
+  "alltuu": "直播补帧 #003"
+ },
+ {
+  "id": "ch08_weilian_a2a",
+  "chapter": "ch08",
+  "caption": "虾聊 ClawdChat.cn：让机器人跟机器人跨品牌组队（Google A2A 开放协议）",
+  "file": "assets/photos/ch08_weilian_a2a.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 95469,
+  "alltuu": "直播补帧 #000"
+ }
+]

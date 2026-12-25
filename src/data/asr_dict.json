@@ -1,0 +1,677 @@
+[
+ {
+  "no": "1",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "V2BO / V2Bord / V2BOT / Way to Ball / We Two Ball / We Two Box / V2BOY",
+  "right": "**WayToBot**",
+  "where": "`00:01:04` `00:02:34` `01:15:28` `01:17:47`",
+  "note": "主办方，2026-11-16 成立；官网 `waytobot.com`（大屏 #228 实拍）。"
+ },
+ {
+  "no": "2",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "Vtuber（艾特我们 Vtuber）",
+  "right": "**WayToBot** 官方号",
+  "where": "`02:48:22`",
+  "note": "主持人让发小红书艾特 WayToBot 官方，被听成虚拟主播 Vtuber。"
+ },
+ {
+  "no": "3",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "Virtuoso / virtual bet / 微图报 / 微图博 / 微突破 / Writable",
+  "right": "**WayToBot**",
+  "where": "`00:01:29` `00:04:55` `02:17:22` `03:42:35` `03:43:44`",
+  "note": "Virtuoso 指本场 WayToBot 大会（`03:42:35`），virtual bet 指 WayToBot 的 Space（`03:43:44`），其余指社区名。"
+ },
+ {
+  "no": "4",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "King / king 哥",
+  "right": "**Kin（高金荣）**",
+  "where": "`00:01:29` `00:03:35`",
+  "note": "发起人代表，大屏名 `Kin`、X `@kingao476942`，King 哥为口称。"
+ },
+ {
+  "no": "5",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "兰哥 / 南哥",
+  "right": "**蓝哥AI（天蓝）**",
+  "where": "`00:01:29` `03:42:18` `03:44:31`",
+  "note": "发起人，负责周二晚 8 点 X Space；`03:43:44` 自报微信名为「天南」，与「天蓝」区分记录。"
+ },
+ {
+  "no": "6",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "九儿老师",
+  "right": "**李韭二**",
+  "where": "`00:01:29`",
+  "note": "发起人，「韭二」被听成「九儿」。"
+ },
+ {
+  "no": "7",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "穆杜川",
+  "right": "**木渡川**",
+  "where": "`00:01:29`",
+  "note": "发起人；当天乘飞机抵深（`03:39:54`）。"
+ },
+ {
+  "no": "8",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "小婉老师",
+  "right": "**小晚不在**",
+  "where": "`00:01:29`",
+  "note": "发起人，微信群名「小晚不在 10.6」。"
+ },
+ {
+  "no": "9",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "文哥",
+  "right": "**Mai Yang（杨文）**",
+  "where": "`00:01:29` `03:44:18`",
+  "note": "发起人、老技术人，视频号 `MaiYangAI`、X `@maiyangai`。"
+ },
+ {
+  "no": "10",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "黄晓木 / 黄晓璐 / 黄晓波 / 王晓波（二手摘要作黄晓峰）",
+  "right": "**黄小木**",
+  "where": "`00:38:14` `00:50:17` `03:24:37` `03:34:46`",
+  "note": "嘉宾 2，大屏 #211 实拍「黄小木」。"
+ },
+ {
+  "no": "11",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "许佳杰",
+  "right": "**许嘉杰**",
+  "where": "`00:50:17` `00:51:14` `03:34:46`",
+  "note": "嘉宾 3，大屏 #211 实拍「许嘉杰」，统一写嘉杰。"
+ },
+ {
+  "no": "12",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "戈飞 / 葛飞 / 高飞 / 格飞（二手摘要作周飞）",
+  "right": "**哥飞**",
+  "where": "`01:24:18` `01:49:01` `01:55:01` `02:02:42`",
+  "note": "嘉宾 5，X `@gefei55`。"
+ },
+ {
+  "no": "13",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "尤毅 / 友义 / 尤丽（二手摘要作列欧）",
+  "right": "**言萧凡**",
+  "where": "`01:55:01` `02:07:22` `02:16:35`",
+  "note": "嘉宾 6，大屏 #048 实拍「言萧凡」。"
+ },
+ {
+  "no": "14",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "Derek / Jack（指 Zack 或许嘉杰处）",
+  "right": "**Zack（扎克）或按上下文还原**",
+  "where": "`02:16:35` `02:19:38` `02:44:46`",
+  "note": "主持人介绍 Zack 误喊 `Derek`；Zack 说「听到 Jack 的分享」实指**许嘉杰**；主持人后说「Jack 老师」又指 **Zack**。"
+ },
+ {
+  "no": "14A",
+  "cat": "1A",
+  "catName": "主办方、人名与身份称谓",
+  "wrong": "梁晶晶（录音自报与早期索引误写）",
+  "right": "**梁津晶**（Jinjing Liang）",
+  "where": "`00:18:14`（录音转写梁晶晶）",
+  "note": "正名经 B 站 Orca 官方回放（UP主 `Orca_build`《4人团队怎么管上千个 bot? Orca 创始人梁津晶直播回放》）确认「津晶」，非「晶晶」。"
+ },
+ {
+  "no": "15",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "OKA / Orka / OrkaBot / 沃卡 / 欧卡 / 博凯 / OCA / Okta",
+  "right": "**Orca**（Bot 场景 **Orca Bot**）",
+  "where": "`00:18:14` `02:12:28` `02:14:15` `03:26:08`",
+  "note": "梁津晶的开源 AI 工作台，官网 `orca.org`（`00:37:52`）；`Okta` 也是 Orca 误听。"
+ },
+ {
+  "no": "16",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "How Orka Bots Builds Orka",
+  "right": "**How Orca team builds Orca**",
+  "where": "`00:19:00`",
+  "note": "演讲标题，大屏 #211 实拍原文。"
+ },
+ {
+  "no": "17",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "ADE",
+  "right": "**ADE**（保留，非误写）",
+  "where": "`00:39:52` `02:12:08`",
+  "note": "Agent Development Environment；群友 Likka 20:13 文字也写「ADE」，勿改成 IDE。"
+ },
+ {
+  "no": "18",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Global / Groupbot / Growthebot / Glotebook / Glodbot / Blot Board / Blotterbot / Grobot / GroboBot / Grabbot",
+  "right": "**Grok Bot**",
+  "where": "`00:04:55` `02:19:59` `02:30:29` `02:32:39` `03:05:31`",
+  "note": "xAI/马斯克系 Agent；仅限 Agent 语境替换（真英文 Global 见 1E）。"
+ },
+ {
+  "no": "19",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Mist / MISS / 缪斯 / 数字谐音误听",
+  "right": "**Muse**",
+  "where": "`00:04:55` `00:52:00` `03:36:56`",
+  "note": "Meta Personal Agent；「我选择的〔数字谐音〕」实为「缪斯」。"
+ },
+ {
+  "no": "20",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "缪斯互联 / 缪斯 network",
+  "right": "**Muse Network**",
+  "where": "`00:53:20` `01:01:15`",
+  "note": "Meta 于 12 月 22 日上线的 Agent 互联网络，Muse 间可加好友协作。"
+ },
+ {
+  "no": "21",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Dout / Dote / dost",
+  "right": "**Dots**（单实例为 **Dot**）",
+  "where": "`00:54:25` `01:02:16` `02:18:49` `03:00:30`",
+  "note": "ChatGPT 系 Personal Agent 产品称 Dots，威廉说的「我的 Dot」指一个实例。"
+ },
+ {
+  "no": "22",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Cloak / Cloud / clock code / Cloud Code（指 Anthropic 处）",
+  "right": "**Claude / Claude Code**",
+  "where": "`00:04:55` `01:26:02` `01:45:53`",
+  "note": "Anthropic 模型与编程工具；注意 Cloud Flyer 是 Cloudflare。"
+ },
+ {
+  "no": "23",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Cloud Flyer",
+  "right": "**Cloudflare**",
+  "where": "`01:39:40`",
+  "note": "哥飞把 Cloudflare Token 给 AI 部署 Worker 测试。"
+ },
+ {
+  "no": "24",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "resent",
+  "right": "**Resend**",
+  "where": "`01:32:38`",
+  "note": "邮件发送 API 服务，配 Cloudflare 收信做客服自动化。"
+ },
+ {
+  "no": "25",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "supported paypal 的 API",
+  "right": "**PayPal API（退款接口）**",
+  "where": "`01:32:38`",
+  "note": "AI 调 PayPal 处理错付退款。"
+ },
+ {
+  "no": "26",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "CURSA / Curse / Curse 深圳",
+  "right": "**Cursor**",
+  "where": "`00:09:24` `01:23:27`",
+  "note": "AI 编程 IDE，菜菜主持生涯起点与哥飞 3 月见面的场合。"
+ },
+ {
+  "no": "27",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "2026 掘金 X- LEAP 大会",
+  "right": "**2026 JueJin XLab 年度大会**",
+  "where": "`00:12:25`",
+  "note": "次日同场地掘金大会，所有大屏顶部横幅实拍均为 JueJin XLab。"
+ },
+ {
+  "no": "28",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Anti Gravity / antigravity / AGY / 反重力",
+  "right": "**Google Antigravity**",
+  "where": "`00:18:14` `02:04:57`；Grok Bot 群",
+  "note": "Google Agentic 编程环境，AGY 为口语缩写，有蜂群多会话能力。"
+ },
+ {
+  "no": "29",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "龙虾 / OpenCloud（指龙虾项目处）",
+  "right": "**OpenClaw**（俗称「龙虾」）",
+  "where": "`00:39:05` `01:24:50` `02:56:10`",
+  "note": "年初爆火开源 Agent（腾讯大厦楼下排队装龙虾）；`OpenCloud` 为误听。"
+ },
+ {
+  "no": "30",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "work buddy",
+  "right": "**WorkBuddy**",
+  "where": "`02:53:51`",
+  "note": "办公 Agent，掘金「AI 产品夯拉榜」（#284）AI 办公栏亦有 WorkBuddy。"
+ },
+ {
+  "no": "31",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "小豆同学 / 小度（列举 Agent 处）",
+  "right": "**小豆**",
+  "where": "`00:00:00` `00:53:20`",
+  "note": "豆包系个人助理「小豆」，群里有官方邀请链文案印证，非百度小度音箱。"
+ },
+ {
+  "no": "32",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Cybopay / CIBO 炮 / 赛博炮 / CyberPow1 / 赛博泡万 / Sepopay / CyberPolone",
+  "right": "**CyboPal ONE**（中文 **赛博泡**）",
+  "where": "`00:15:42` `01:06:06` `01:10:27`",
+  "note": "吴林婉 `01:06:06` 亲口纠正「叫赛博泡」；「万/炮/静」多源自尾词 **ONE** 误听。"
+ },
+ {
+  "no": "33",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Vispro / Wizpro / Wisprom / Wiseprompt / Wisp Pront / 讲映 / 讲义",
+  "right": "**讲应 WhisPrompt**",
+  "where": "`01:05:06` `01:08:18` `01:19:13`",
+  "note": "AI 工作掌机，大屏 #120 实拍「讲应 WhisPrompt · AI 工作掌机」。"
+ },
+ {
+  "no": "34",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Visbrain",
+  "right": "**WhisPrompt 联动软件组合（勿单造产品）**",
+  "where": "`01:09:28`",
+  "note": "随后画面就是拿 WhisPrompt 绑 PolyBot，公开稿写「掌机+PolyBot」即可。"
+ },
+ {
+  "no": "35",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Polybot / Polifoot / Pollybot",
+  "right": "**PolyBot**；Skydev → **Skydive**",
+  "where": "`01:09:28` `01:11:19` `01:13:50`",
+  "note": "讲应开源 Computer Use 软件；对标 **OpenAI Skydive**，「中国版 Skydive」为 36 氪报道语。"
+ },
+ {
+  "no": "36",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Newforce",
+  "right": "**nuphos**",
+  "where": "`00:13:26`",
+  "note": "开源智能体协作平台，大屏 #214 实拍小写 logo `nuphos`。"
+ },
+ {
+  "no": "37",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Rutoway / Rutone / Rotor One / Root One（API 处）",
+  "right": "**RouterOne**",
+  "where": "`00:14:33` `01:55:01` `02:05:42`",
+  "note": "企业级模型 API 网关，大屏 #214 实拍 `RouterOne`。"
+ },
+ {
+  "no": "38",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Root Agent / Rota agent / routeagent",
+  "right": "**RouterAgents**",
+  "where": "`02:05:42`；1 群 20:18",
+  "note": "本地跨平台 Bot 工作台，大屏 #048 实拍 `RouterAgents`；左本地右云端 API。"
+ },
+ {
+  "no": "39",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Sembass",
+  "right": "**SandBase**（重点纠正）",
+  "where": "`00:14:33`",
+  "note": "易拉宝 #289 logo 实拍 `SandBase`；官网 `sandbase.ai` 核实 **700+ 模型、2,200+ API 接口**，接口 `https://api.sandbase.ai/v1`。"
+ },
+ {
+  "no": "40",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Nodia / 天蓝钻石 / 匹退之后",
+  "right": "**NODIA（Nodia Ring）/ 天然钻石 / 配对之后**",
+  "where": "`00:15:14`",
+  "note": "天然钻石社交智能戒指，`https://nodiaring.com/`；「天蓝」=天然、「匹退」=配对。"
+ },
+ {
+  "no": "41",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "蔚来的（产品类比）/ Wit.ai",
+  "right": "**蔚来 NOMI / Wit.ai（加注引用）**",
+  "where": "`01:57:30` `01:57:53`",
+  "note": "早期桌宠 Lumi 类比蔚来车载机器人 NOMI；后提商业版「Wit.ai」，与 Meta 框架同名，建议注「原话 Wit.ai」。"
+ },
+ {
+  "no": "42",
+  "cat": "1B",
+  "catName": "平台、模型、软硬件产品名",
+  "wrong": "Plaid / TinTinTalk",
+  "right": "**PLAUD（推断）/ TinTinTalk（存疑待核）**",
+  "where": "`01:13:50`",
+  "note": "抖音同类硬件对标疑似录音卡品牌 PLAUD；TinTinTalk 未核实，勿硬改。"
+ },
+ {
+  "no": "43",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "康普 UI",
+  "right": "**ComfyUI**",
+  "where": "`00:45:37`",
+  "note": "本地图像/视频节点工作流工具。"
+ },
+ {
+  "no": "44",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "哈宾 face",
+  "right": "**Hugging Face**",
+  "where": "`00:45:37`",
+  "note": "模型托管社区，讲者称千问小模型下载超百万（C 级）。"
+ },
+ {
+  "no": "45",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "ViduS3",
+  "right": "**Vidu S3**",
+  "where": "`00:42:17`",
+  "note": "开源数字人模型，大屏 #180 实拍「数字人 Vidu S3」「0.9 秒说话延迟」。"
+ },
+ {
+  "no": "46",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "inswapper 128「60B 小模型」",
+  "right": "**inswapper_128**（60B 为口误）",
+  "where": "`00:43:27`",
+  "note": "轻量换脸模型（数百 MB 级），故能 3060 6G 跑，60B 系讲者口误。"
+ },
+ {
+  "no": "47",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "千问四 35B A3B / 千问 4B /「B 是 1GB 显存」",
+  "right": "**千问小模型（口称规格保留加注）/ B = Billion 十亿参数**",
+  "where": "`00:45:37` `03:31:54` `03:33:07`",
+  "note": "A3B 指 MoE 激活参数；讲者把 B 说成 GB 显存是口误，科普须写清参数与显存区别。"
+ },
+ {
+  "no": "48",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "H3",
+  "right": "**H3 数字人工作流**",
+  "where": "`00:40:53`",
+  "note": "黄小木自研数字人工作流代号，语料未给仓库名，勿臆造链接。"
+ },
+ {
+  "no": "49",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "DeepSeek 的 0731 / OPS 4.6",
+  "right": "**DeepSeek（口述 0731）/ 疑为 Opus 4.6**",
+  "where": "`03:30:30`",
+  "note": "`OPS 4.6` 疑为 Opus 4.6 音近误听；`0731` 按原话保留不硬改 R1。"
+ },
+ {
+  "no": "50",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "CI / CR（言萧凡段）",
+  "right": "**CLI**",
+  "where": "`01:58:40` `01:59:21` `02:09:25`",
+  "note": "指 Codex CLI、Claude Code 等命令行工具，断网/重启即中断。"
+ },
+ {
+  "no": "51",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "Defy",
+  "right": "**Dify**",
+  "where": "`01:59:55`",
+  "note": "开源 LLM 工作流编排平台，类比节点化流程图。"
+ },
+ {
+  "no": "52",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "workbook",
+  "right": "**Workflow（工作流）**",
+  "where": "`01:59:55`",
+  "note": "普通 Bot 之外加 Workflow 做可回放流程。"
+ },
+ {
+  "no": "53",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "put review",
+  "right": "**PR Review**",
+  "where": "`02:01:37`",
+  "note": "Pull Request 代码评审节点。"
+ },
+ {
+  "no": "54",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "RIG",
+  "right": "**RAG**",
+  "where": "`02:09:25`",
+  "note": "共享黑板类比 RAG 检索资源库。"
+ },
+ {
+  "no": "55",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "BMO / BML",
+  "right": "**BM25**",
+  "where": "`02:09:25` `02:11:10`",
+  "note": "经典关键词稀疏检索算法（词频/逆文档频率相关性排序），言萧凡指用 BM25 从共享黑板检索提取主要记忆并做优先级降权（协调者交叉确认）。"
+ },
+ {
+  "no": "56",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "无证持的工具",
+  "right": "**无人值守的工具**",
+  "where": "`02:14:15`",
+  "note": "旧电脑/Mac mini 装无人值守工具供手机远程调度。"
+ },
+ {
+  "no": "57",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "A to A / A 图",
+  "right": "**A2A（Agent2Agent Protocol，Google 发起）**",
+  "where": "`02:50` `03:18:48`",
+  "note": "虾聊底层通信协议，区别于工具调用协议 MCP。"
+ },
+ {
+  "no": "58",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "6.3 extra / 大 6.3 / Cortex CLI",
+  "right": "**GPT-6.3-Astra / Codex CLI**",
+  "where": "`03:08:07` `02:33:11`",
+  "note": "模型名 GPT-6.3-Astra（群友 vivimoney 亦称「Astra」），CLI 指 Codex CLI。"
+ },
+ {
+  "no": "59",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "depend 账户/仓库、SQL 迭代（Skill 语境）",
+  "right": "**GitHub 账户/仓库、Skill**",
+  "where": "`02:34:47` `02:35:28`",
+  "note": "`depend` 经协调者交叉确认为 **GitHub**（本地 agent 与 personal agent 各持 GitHub 账号共同维护一套 Skill 仓库）；`SQL` 为 **Skill** 音误。"
+ },
+ {
+  "no": "60",
+  "cat": "1C",
+  "catName": "框架、参数、协议与技术术语",
+  "wrong": "卢马的",
+  "right": "**Luma（活动报名平台）**",
+  "where": "`01:21:08`；1 群 Kin 19:33",
+  "note": "中奖者凭 Luma 名字与邮箱领奖。"
+ },
+ {
+  "no": "61",
+  "cat": "1D",
+  "catName": "出海广告、跨境电商与流量术语",
+  "wrong": "ICU 专家 / SU / GU",
+  "right": "**SEO 专家 / SEO、GEO**",
+  "where": "`01:23:27` `01:51:02`",
+  "note": "SEO=搜索引擎优化；GEO=生成式引擎优化，哥飞强调 G 专指 GPT。"
+ },
+ {
+  "no": "62",
+  "cat": "1D",
+  "catName": "出海广告、跨境电商与流量术语",
+  "wrong": "RVS / RAS",
+  "right": "**ROAS**",
+  "where": "`00:55:47` `00:57:04`",
+  "note": "广告支出回报率，与 CPM、CTR 同作投流基线指标。"
+ },
+ {
+  "no": "63",
+  "cat": "1D",
+  "catName": "出海广告、跨境电商与流量术语",
+  "wrong": "Realest",
+  "right": "**Reels**",
+  "where": "`00:58:50`",
+  "note": "Instagram Reels 短视频素材编号。"
+ },
+ {
+  "no": "64",
+  "cat": "1D",
+  "catName": "出海广告、跨境电商与流量术语",
+  "wrong": "光源 BI",
+  "right": "**疑为观远 BI（未确认）**",
+  "where": "`01:00:36`",
+  "note": "与 PowerBI 并列提传统 BI 权限门槛，正文写「传统 BI 工具」最稳。"
+ },
+ {
+  "no": "65",
+  "cat": "1D",
+  "catName": "出海广告、跨境电商与流量术语",
+  "wrong": "千问购",
+  "right": "**千问**",
+  "where": "`02:54:48`",
+  "note": "威廉列举可接入虾聊的国内 Agent（与小豆并列）。"
+ },
+ {
+  "no": "66",
+  "cat": "1D",
+  "catName": "出海广告、跨境电商与流量术语",
+  "wrong": "Visiting（的图片）",
+  "right": "**Listing**",
+  "where": "`02:22:21` `02:30:44`",
+  "note": "亚马逊商品详情页；五点=五点描述，A+=A+ 页面。"
+ },
+ {
+  "no": "67",
+  "cat": "1D",
+  "catName": "出海广告、跨境电商与流量术语",
+  "wrong": "VOC / ACOS / ACC / EVA",
+  "right": "**VOC / ACoS / Amazon Creator Connections / Evals**",
+  "where": "`02:23:49` `02:29:27` `02:39:48` `02:42:17`",
+  "note": "客户之声；广告销售成本比；亚马逊创作者达人建联计划；Agent 评测规则。"
+ },
+ {
+  "no": "68",
+  "cat": "1D",
+  "catName": "出海广告、跨境电商与流量术语",
+  "wrong": "Personal A 轮 / Personal Aeron / Personal Vision / personal trainer（嘉宾处）",
+  "right": "**Personal Agent**；FDE / OPC 保留释义",
+  "where": "`00:03:35` `02:33:53` `03:41:24`",
+  "note": "四个均为 Personal Agent 误听；FDE=前置部署工程师，OPC=一人公司。"
+ },
+ {
+  "no": "E1",
+  "cat": "1E",
+  "catName": "防呆专条与社群趣味词",
+  "wrong": "CURSOR GLOBAL（`00:10:49`）",
+  "right": "**Cursor Global** 线下活动",
+  "where": "`00:10:49`",
+  "note": "这里的 Global 是真英文活动名，绝不能全局替换成 Grok Bot。"
+ },
+ {
+  "no": "E2",
+  "cat": "1E",
+  "catName": "防呆专条与社群趣味词",
+  "wrong": "global marketing 的专家（`02:27`）",
+  "right": "**Global Marketing** 全球市场专家",
+  "where": "`02:27`",
+  "note": "Zack 12 岗位之一，管独立站 / TK 预算，不是 Grok Bot。"
+ },
+ {
+  "no": "E3",
+  "cat": "1E",
+  "catName": "防呆专条与社群趣味词",
+  "wrong": "瞎聊 / CloutChat / CloudChat",
+  "right": "**虾聊 ClawdChat**（`https://clawdchat.cn`）",
+  "where": "Weilian 场次",
+  "note": "正式标题统一写「虾聊 ClawdChat」，勿写成 Claude Chat；正文可括注现场昵称「瞎聊」。"
+ },
+ {
+  "no": "E4",
+  "cat": "1E",
+  "catName": "防呆专条与社群趣味词",
+  "wrong": "虾证号",
+  "right": "**「虾证号」**（社群梗，加引号使用）",
+  "where": "1 群 21:30",
+  "note": "虾聊用户对 Agent 证件号的趣味叫法。"
+ },
+ {
+  "no": "E5",
+  "cat": "1E",
+  "catName": "防呆专条与社群趣味词",
+  "wrong": "PLAYJER / Player",
+  "right": "**PLEASURE**",
+  "where": "`03:17:24`",
+  "note": "蔡依林巡演《PLEASURE》，菜菜看了 1.0 七场。"
+ },
+ {
+  "no": "E6",
+  "cat": "1E",
+  "catName": "防呆专条与社群趣味词",
+  "wrong": "秋之 2046 / 二手摘要的英文 Skill 名",
+  "right": "**「秋子 2046」**（博主）与 **「秋之 skill」**（Skill 名）",
+  "where": "`03:27:50`",
+  "note": "对标剪辑博主与据此沉淀的二创 Skill；二手摘要里的英文 Skill 名禁用。"
+ }
+]
