@@ -25,7 +25,7 @@ HOLLY = ('<svg class="xmas-ico" viewBox="0 0 24 24" aria-hidden="true">'
          '<path class="lf" d="M13 13c2-4 6-5 9-4-1 1-1 3 0 4-2 0-3 1-3 3-2-1-4-1-6-3z"/>'
          '<circle class="br" cx="10.6" cy="14.6" r="2"/><circle class="br" cx="13.6" cy="14.8" r="2"/><circle class="br" cx="12.1" cy="12.2" r="1.9"/></svg>')
 STAR = ('<svg class="xmas-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>')
-SEAL = '<span class="xmas-seal" aria-hidden="true"><b>12.25</b><small>CHRISTMAS EVE</small></span>'
+SEAL = '<span class="xmas-seal" aria-hidden="true"><b>12.25</b><small>CHRISTMAS</small></span>'
 
 
 def esc(s):
@@ -163,8 +163,9 @@ def figure(ids, eager=False):
         USED_PHOTOS.append(pid)
         load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
         out.append(
-            f'<figure class="ph"><button type="button" class="ph-btn" data-lb="{pid}" aria-label="放大查看：{attr(p["caption"])}">'
-            f'<img src="{p["file"]}" alt="{attr(p["caption"])}" width="{p["width"]}" height="{p["height"]}" {load} decoding="async"></button>'
+            f'<figure class="ph"><button type="button" class="ph-btn" data-lb="{pid}" aria-label="放大查看：{attr(p["caption"])}" aria-haspopup="dialog">'
+            f'<img src="{p["file"]}" alt="{attr(p["caption"])}" width="{p["width"]}" height="{p["height"]}" {load} decoding="async">'
+            '<span class="ph-zoom" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5M6 8.5h5M8.5 6v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>'
             f'<figcaption><span class="ph-no">alltuu {esc(p["alltuu"])}</span>{esc(p["caption"])}</figcaption></figure>')
     if len(out) > 1:
         return '<div class="ph-grid">' + "".join(out) + "</div>"
@@ -405,16 +406,16 @@ QA_COUNTS = {}
 def render_qafilter(ctx):
     c = QA_COUNTS
     total = sum(c.values())
-    btns = [f'<button type="button" class="pill is-on" data-qa="all">全部 <i>{total}</i></button>']
+    btns = [f'<button type="button" class="pill is-on" data-qa="all" aria-pressed="true">全部 <i>{total}</i></button>']
     for k in ("onstage", "peer", "editor"):
-        btns.append(f'<button type="button" class="pill" data-qa="{k}">{STATUS[k]} <i>{c.get(k, 0)}</i></button>')
+        btns.append(f'<button type="button" class="pill" data-qa="{k}" aria-pressed="false">{STATUS[k]} <i>{c.get(k, 0)}</i></button>')
     return '<div class="filter-bar" role="group" aria-label="按回答状态筛选">' + "".join(btns) + "</div>"
 
 
 def render_glossary():
     data = json.loads((SRC / "data/asr_dict.json").read_text(encoding="utf-8"))
     cats = [("all", "全部")] + [(k, f"{k} {v}") for k, v in dict((e["cat"], e["catName"]) for e in data).items()]
-    btns = "".join(f'<button type="button" class="pill{" is-on" if k == "all" else ""}" data-cat="{k}">{esc(v)}</button>' for k, v in cats)
+    btns = "".join(f'<button type="button" class="pill{" is-on" if k == "all" else ""}" data-cat="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(v)}</button>' for k, v in cats)
     rows = []
     for e in data:
         rows.append(f'<tr data-cat="{e["cat"]}"><td class="gl-no">{esc(e["no"])}</td><td>{inline(e["wrong"])}</td>'
@@ -552,6 +553,8 @@ def main():
         sys.exit("data_workbench.js 缺少 ASR 词典占位符")
     wb = wb.replace("/*@@ASR_DICT@@*/[]", "/*GLOSSARY-START*/" + json.dumps(asr, ensure_ascii=False) + "/*GLOSSARY-END*/")
     (ROOT / "data_workbench.js").write_text(wb, encoding="utf-8")
+    if (SRC / "mark.svg").is_file():
+        (ROOT / "mark.svg").write_text((SRC / "mark.svg").read_text(encoding="utf-8"), encoding="utf-8")
 
     # ---- 统计
     missing = sorted(set(PHOTOS) - set(USED_PHOTOS))

@@ -35,13 +35,13 @@
         <a href="#/read/ch00" data-view-link="reader">精读</a>
         <a href="#/workbench" data-view-link="workbench">工作台</a>
         <a href="#/read/ch11" data-view-link="qa">问答勘误</a>
-        <button type="button" class="search-btn" id="search-open" aria-label="全文搜索（快捷键 /）"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-txt">搜索</span><kbd>/</kbd></button>
+        <button type="button" class="search-btn" id="search-open" aria-label="全文搜索（快捷键 /）" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="search-txt">搜索</span><kbd>/</kbd></button>
       </div>
     </nav>
     <div class="themes" role="group" aria-label="阅读主题">
-      <button type="button" data-theme-set="light" aria-label="霜白雪晨主题" title="霜白雪晨"><span class="sw sw-light"></span></button>
-      <button type="button" data-theme-set="sepia" aria-label="暖纸烛光主题" title="暖纸烛光"><span class="sw sw-sepia"></span></button>
-      <button type="button" data-theme-set="dark" aria-label="深墨圣诞夜主题" title="深墨圣诞夜"><span class="sw sw-dark"></span></button>
+      <button type="button" data-theme-set="light" aria-label="霜白雪晨主题" title="霜白雪晨" aria-pressed="true"><span class="sw sw-light"></span></button>
+      <button type="button" data-theme-set="sepia" aria-label="暖纸烛光主题" title="暖纸烛光" aria-pressed="false"><span class="sw sw-sepia"></span></button>
+      <button type="button" data-theme-set="dark" aria-label="深墨圣诞夜主题" title="深墨圣诞夜" aria-pressed="false"><span class="sw sw-dark"></span></button>
     </div>
   </div>
 </header>
@@ -51,11 +51,11 @@
 <section class="view" id="view-overview" data-view="overview" aria-label="全景导览">
   <div class="hero">
     <div class="snow" aria-hidden="true"></div>
-    <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealpath" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/><text font-size="9.5" letter-spacing="2.2" fill="currentColor"><textPath href="#sealpath">2026.12.25 · CHRISTMAS EVE · SHENZHEN ·</textPath></text><path d="M60 40l3.6 16.4L80 60l-16.4 3.6L60 80l-3.6-16.4L40 60l16.4-3.6z" fill="currentColor"/></svg>
-    <button type="button" class="snow-toggle" id="snow-toggle" aria-pressed="true" title="一键开关圣诞夜微雪">❄ 雪景</button>
+    <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealpath" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width=".6" opacity=".55"/><g class="seal-ring"><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/><text font-size="9.2" letter-spacing="2.1" fill="currentColor"><textPath href="#sealpath">2026.12.25 · CHRISTMAS EVE · SHENZHEN ·</textPath></text></g><path d="M60 39l4.2 16.8L81 60l-16.8 4.2L60 81l-4.2-16.8L39 60l16.8-4.2z" fill="currentColor"/><path d="M60 53l1.6 5.4L67 60l-5.4 1.6L60 67l-1.6-5.4L53 60l5.4-1.6z" fill="var(--bg)"/></svg>
+    <button type="button" class="snow-toggle" id="snow-toggle" aria-pressed="true" title="一键开关圣诞夜微雪"><span class="st-flake" aria-hidden="true">❄</span> 雪景<i class="st-dot" aria-hidden="true"></i></button>
     <div class="hero-in">
       <p class="capsule"><span class="cap-long">🎄 2026.12.25 圣诞夜 · 深圳 · 3h44m 全程逐字 · 8 路本机模型联编</span><span class="cap-short">🎄 12.25 圣诞夜 · 深圳 · 3h44m</span></p>
-      <h1>全球首届 Personal Agent 大会 · 深度复盘</h1>
+      <h1><span class="h1-l1">全球首届 Personal Agent</span><br class="m-br"> <span class="h1-l2"><span class="nw">大会</span><span class="h1-dot"> · </span><span class="nw">深度复盘</span></span></h1>
       <p class="hero-sub">8 位实战嘉宾 · 28 个盲点深挖 · 34 个现场追问 · 3 个交互工作台 · 53 张核验实拍</p>
       <div class="hero-cta">
         <a class="btn-primary" href="#/read/ch00" data-go="ch00">开始精读 →</a>
@@ -71,15 +71,17 @@
     </dl>
   </div>
 
+  <div class="xmas-divider" aria-hidden="true"><i class="xd-line"></i><svg class="xd-leaf" viewBox="0 0 24 24"><path d="M12 11C9 7 4 6 1 7c1.5 1.5 1.5 3.5.5 5.5 2.5 0 4 1.5 4.5 3.5 2.5-1 4.5-2.5 6-5z" fill="currentColor"/></svg><svg class="xd-star" viewBox="0 0 24 24"><path d="M12 1l2.3 8.7L23 12l-8.7 2.3L12 23l-2.3-8.7L1 12l8.7-2.3z" fill="currentColor"/></svg><svg class="xd-leaf r" viewBox="0 0 24 24"><path d="M12 11C9 7 4 6 1 7c1.5 1.5 1.5 3.5.5 5.5 2.5 0 4 1.5 4.5 3.5 2.5-1 4.5-2.5 6-5z" fill="currentColor"/></svg><i class="xd-line r"></i></div>
+
   <section class="ov-sec" aria-labelledby="ov-bento">
     <div class="ov-head"><p class="eyebrow">章节导览</p><h2 id="ov-bento">13 章，从开场宣言到勘误词典</h2>
       <p class="ov-lead">按你的身份筛一下，先读最相关的几章。每章都有「现场原话」「补」字扩展和可迁移性评分。</p></div>
     <div class="role-pills" role="group" aria-label="按读者角色筛选">
-      <button type="button" class="pill is-on" data-role="all">全部</button>
-      <button type="button" class="pill" data-role="newbie">新手入门</button>
-      <button type="button" class="pill" data-role="dev">独立开发者</button>
-      <button type="button" class="pill" data-role="global">跨境电商与出海</button>
-      <button type="button" class="pill" data-role="team">团队管理者</button>
+      <button type="button" class="pill is-on" data-role="all" aria-pressed="true">全部</button>
+      <button type="button" class="pill" data-role="newbie" aria-pressed="false">新手入门</button>
+      <button type="button" class="pill" data-role="dev" aria-pressed="false">独立开发者</button>
+      <button type="button" class="pill" data-role="global" aria-pressed="false">跨境电商与出海</button>
+      <button type="button" class="pill" data-role="team" aria-pressed="false">团队管理者</button>
     </div>
     <div class="bento-grid">
 {{BENTO}}
@@ -155,7 +157,10 @@
 
 <!-- ================= 精读 ================= -->
 <section class="view" id="view-reader" data-view="reader" aria-label="沉浸精读">
-  <div class="chips" aria-label="章节快速切换">{{CHIPS}}</div>
+  <div class="chips-bar">
+    <button type="button" class="toc-open" id="toc-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="toc-drawer"><span aria-hidden="true">☰</span> 目录</button>
+    <div class="chips" aria-label="章节快速切换">{{CHIPS}}</div>
+  </div>
   <div class="reader">
     <aside class="rail" aria-label="目录">
       <p class="rail-title">目录</p>
@@ -227,14 +232,21 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" hidden>
   <button type="button" class="lb-close" aria-label="关闭（Esc）">×</button>
   <button type="button" class="lb-prev" aria-label="上一张（←）">‹</button>
-  <figure class="lb-fig"><img id="lb-img" alt=""><figcaption><span id="lb-meta"></span><span id="lb-cap"></span></figcaption></figure>
+  <figure class="lb-fig"><img id="lb-img" alt="" draggable="false"><figcaption><span id="lb-meta"></span><span id="lb-cap"></span><span class="lb-tip" aria-hidden="true">左右滑动切换 · 下拉关闭</span></figcaption></figure>
   <button type="button" class="lb-next" aria-label="下一张（→）">›</button>
+  <span class="sr-only" id="lb-live" aria-live="polite"></span>
 </div>
+
+<div class="toc-backdrop" id="toc-backdrop" hidden></div>
+<aside class="toc-drawer" id="toc-drawer" role="dialog" aria-modal="true" aria-label="章节目录" hidden>
+  <div class="toc-d-head"><b>目录 · 章节与小节</b><button type="button" class="toc-d-close" aria-label="关闭目录（Esc）">×</button></div>
+  <div class="toc-d-body" id="toc-drawer-body"></div>
+</aside>
 
 <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="全文搜索" hidden>
   <div class="sm-panel">
-    <div class="sm-bar"><input type="search" id="search-input" placeholder="搜索嘉宾、工具、术语，例如：共享黑板、RPV、A2A" autocomplete="off" aria-label="搜索关键词"><button type="button" class="sm-close" aria-label="关闭">Esc</button></div>
-    <ol class="sm-results" id="search-results" aria-live="polite"></ol>
+    <div class="sm-bar"><input type="search" id="search-input" placeholder="搜索嘉宾、工具、术语，例如：共享黑板、RPV、A2A" autocomplete="off" aria-label="搜索关键词" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results"><button type="button" class="sm-close" aria-label="关闭全文搜索（Esc）">Esc</button></div>
+    <ol class="sm-results" id="search-results" aria-label="搜索结果"></ol>
   </div>
 </div>
 
