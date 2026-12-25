@@ -8,7 +8,8 @@
 - **三类信息严格区分**：现场原话（带录音时间码）、「补」字框（多模型扩展）、红线框（红队警示）；
 - **3 个零后端交互工作台**：选型与预算决策器、Zack 12 岗位 Bot 自查、16 条 Prompt & Skill 模板一键复制（数据只存本机 `localStorage`，前缀 `waytobot-2026:`）；
 - **75 组 ASR 勘误词典 + 声智自动纪要 14 行对照表**，即时筛选；
-- **32 张喔图（alltuu）现场实拍**，全屏灯箱（Esc / ← / →）；
+- **53 张喔图（alltuu）现场实拍**（472 张原片核验精选），全屏灯箱（Esc / ← / →）；
+- **飞书 × 钉钉双轨取证**：钉钉 AI 听记上下半场 496 段 / 63,804 字逐段对齐，补回终场最后 3 分 15 秒并核清 5 处悬案；
 - **圣诞夜视觉参数**：`--xmas-pine / --xmas-gold / --xmas-berry / --xmas-snow / --xmas-glow` 五个 token 贯穿霜白雪晨 / 暖纸烛光 / 深墨圣诞夜三主题；Hero 纯 CSS 微雪（`❄ 雪景` 一键开关，`prefers-reduced-motion` 自动关闭）、北极星印章与冬青纪念卡；
 - 全文搜索（快捷键 `/`）、阅读进度、目录联动、打印友好、桌面 1440 与移动 390 均 0px 横向溢出。
 
@@ -33,14 +34,14 @@
 
 ```text
 waytobot-2026/
-├── assets/photos/        # 32 张核验实拍图（<id>.jpg）+ manifest.json
+├── assets/photos/        # 53 张核验实拍图（<id>.jpg）+ manifest.json
 ├── src/
 │   ├── template.html     # 页面骨架：顶栏、Hero、全景、精读阅读器、工作台、灯箱、搜索、页脚
 │   ├── styles.css        # 三主题 + 圣诞夜 token、书刊排版、响应式、打印样式
 │   ├── app.js            # 路由、主题、雪景开关、进度、目录、搜索、筛选、灯箱、3 个工作台
 │   ├── data_workbench.js # 工作台数据（选型规则、12 岗位、16 条模板；构建时注入 75 组词典）
 │   ├── chapters/         # 13 章 Markdown 源（ch00–ch12，可直接编辑）
-│   └── data/             # asr_dict.json（75 组）、shengzhi.json（14 行）
+│   └── data/             # asr_dict.json（75 组）、shengzhi.json（14 行）、dingtalk.json（钉钉精选 22 组）
 ├── scripts/
 │   ├── skeletons/        # 章节总编骨架（含 @@inc 引用研究底稿的指令）
 │   ├── prepare.py        # 一次性素材准备：复制图片、解析词典、展开骨架为 src/chapters
@@ -70,7 +71,8 @@ python3 -m http.server 8000   # 本地预览 http://localhost:8000/
 | `:::tldr` / `:::keys` / `:::note 标题` | 一句话摘要 / 三个关键数字 / 中性说明框 |
 | `![[photo_id]]`、`![[id1 id2]]` | 实拍图（可点击灯箱），双图并排 |
 | `@@score 4 \| 说明` | 可迁移性评分 |
-| `@@glossary` / `@@shengzhi` / `@@qafilter` | 勘误词典 / 声智对照表 / 问答状态筛选 |
+| `@@glossary` / `@@shengzhi` / `@@dingtalk` / `@@qafilter` | 勘误词典 / 声智对照表 / 钉钉错字表 / 问答状态筛选 |
+| `:::res` 每行 `标题 \| URL \| 说明` | 外部资源卡片 |
 
 从研究底稿重新生成章节（会覆盖 `src/chapters/`）：
 

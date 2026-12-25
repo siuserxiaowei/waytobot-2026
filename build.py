@@ -259,6 +259,10 @@ def render_blocks(lines, ctx):
             out.append(render_shengzhi())
             i += 1
             continue
+        if s == "@@dingtalk":
+            out.append(render_dingtalk())
+            i += 1
+            continue
         if s == "@@qafilter":
             out.append(render_qafilter(ctx))
             i += 1
@@ -358,6 +362,17 @@ def render_custom(kind, arg, inner, ctx):
                 f'{render_blocks(inner, ctx)}</aside>')
     if kind == "redline":
         return f'<div class="redline-box" role="note"><p class="rl-title">红线 · {inline(arg)}</p>{render_blocks(inner, ctx)}</div>'
+    if kind == "res":
+        cards = []
+        for l in inner:
+            if "|" not in l:
+                continue
+            title, url, desc = (p.strip() for p in (l.split("|", 2) + ["", ""])[:3])
+            shown = re.sub(r"^https?://", "", url)
+            shown = (shown[:58] + "…") if len(shown) > 60 else shown
+            cards.append(f'<a class="res" href="{attr(url)}" target="_blank" rel="noopener"><b>{esc(title)}</b>'
+                         f'<span class="res-url">{esc(shown)}</span><span class="res-desc">{esc(desc)}</span></a>')
+        return '<div class="res-grid">' + "".join(cards) + "</div>"
     if kind == "xmas":
         return (f'<div class="xmas-card" role="note"><p class="xc-title">{HOLLY}{inline(arg)}</p>{SEAL}'
                 f'<div class="xc-body">{render_blocks(inner, ctx)}</div></div>')
@@ -421,6 +436,14 @@ def render_shengzhi():
     rows = "".join(f"<tr><td>{inline(e['wrong'])}</td><td>{inline(e['right'])}</td><td>{inline(e['note'])}</td></tr>" for e in data)
     return ("<!--GLOSSARY-START-->"
             '<div class="table-wrap" data-glossary="1"><table class="table sz-table"><thead><tr><th>自动纪要误写 / 幻觉</th><th>正确写法 / 台上事实</th><th>说明</th></tr></thead><tbody>'
+            + rows + "</tbody></table></div><!--GLOSSARY-END-->")
+
+
+def render_dingtalk():
+    data = json.loads((SRC / "data/dingtalk.json").read_text(encoding="utf-8"))
+    rows = "".join(f"<tr><td>{inline(e['wrong'])}</td><td>{inline(e['right'])}</td><td>{inline(e['where'])}</td><td>{inline(e['note'])}</td></tr>" for e in data)
+    return ("<!--GLOSSARY-START-->"
+            '<div class="table-wrap" data-glossary="1"><table class="table sz-table"><thead><tr><th>钉钉听记误写 / 幻觉</th><th>正确写法</th><th>钉钉位置</th><th>说明</th></tr></thead><tbody>'
             + rows + "</tbody></table></div><!--GLOSSARY-END-->")
 
 

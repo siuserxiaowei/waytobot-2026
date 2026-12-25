@@ -43,7 +43,8 @@ LOCAL = [U(r"/Users/")]
 ASR = [U(r"\u6881\u6676\u6676"), U(r"Sembass"), U(r"\u5468\u98de"), U(r"\u5217\u6b27"), U(r"\u9ec4\u6653\u5cf0"),
        U(r"\u6708\u5f71"), U(r"Support Table API"), U(r"True Skill"), r"\bBMO\b", r"\bBML\b", r"\bdepend\b"]
 
-GLOSSARY_FILES = {"src/data/asr_dict.json", "src/data/shengzhi.json"}
+GLOSSARY_FILES = {"src/data/asr_dict.json", "src/data/shengzhi.json", "src/data/dingtalk.json"}
+EXPECTED_PHOTOS = 53
 SKIP_DIRS = {".git", "node_modules"}
 TEXT_EXT = {".html", ".css", ".js", ".json", ".md", ".py", ".svg", ".txt", ".yml", ".yaml"}
 
@@ -86,6 +87,8 @@ def photos():
     for r in bad:
         fail(f"图片缺失或为空：{r}")
     ids = {m["id"] for m in manifest}
+    if len(ids) != EXPECTED_PHOTOS or len(refs) != EXPECTED_PHOTOS:
+        fail(f"实拍图数量应为 {EXPECTED_PHOTOS}/{EXPECTED_PHOTOS}，实际 manifest {len(ids)} / 引用 {len(refs)}")
     used = {Path(r).stem for r in refs}
     if ids - used:
         fail(f"未被引用的实拍图：{sorted(ids - used)}")

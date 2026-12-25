@@ -96,8 +96,9 @@ def prepare_photos():
         else:
             shutil.copyfile(src, dst)
         im2 = Image.open(dst)
-        m = re.search(r"(new_)?(\d{3})_", Path(p["src"]).name)
-        no = (("直播补帧 #" if m.group(1) else "#") + m.group(2)) if m else ""
+        m = re.search(r"(new_|latest_)?(\d{3})_", Path(p["src"]).name)
+        pre = {"new_": "直播补帧 #", "latest_": "最新刷新 #"}.get(m.group(1) or "", "#") if m else ""
+        no = (pre + m.group(2)) if m else ""
         manifest.append({
             "id": p["id"], "chapter": p["chapter"], "caption": p["caption"],
             "file": f"assets/photos/{p['id']}.jpg", "width": im2.width, "height": im2.height,

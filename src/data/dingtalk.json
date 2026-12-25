@@ -1,0 +1,134 @@
+[
+ {
+  "wrong": "Weibo 社区 / Google 的社区 / Way to Ball",
+  "right": "**WayToBot 社区**",
+  "where": "上 `[00:30]`、下 `[02:19:00]`",
+  "note": "主办方名被拆出 7 种变体，Weibo 与 Google 最具误导性。"
+ },
+ {
+  "wrong": "OpenClaw / AutoGPT / dota / OPPO（梁津晶段）",
+  "right": "**Orca / Orca Bot**",
+  "where": "上 `[00:52]`–`[10:33]`",
+  "note": "演讲题目被脑补成 AutoGPT；大屏实拍为《How Orca team builds Orca》。"
+ },
+ {
+  "wrong": "梁晶晶",
+  "right": "**梁津晶**（Jinjing Liang）",
+  "where": "上 `[00:00]`",
+  "note": "经 Orca 官方 B 站回放核正。"
+ },
+ {
+  "wrong": "黄晓璐 / 黄晓峰 / 黄晓波",
+  "right": "**黄小木**",
+  "where": "上 `[20:34]`、下 `[01:59:44]`",
+  "note": "同一嘉宾被听出 6 种名字，「黄晓峰」直接流入声智长图。"
+ },
+ {
+  "wrong": "周飞 / 肖老师 / 庚飞",
+  "right": "**哥飞**",
+  "where": "下 `[00:00]`、章节 1/2",
+  "note": "被钉钉章节标题固化，声智长图照抄。"
+ },
+ {
+  "wrong": "刘毅 / 游艺 / 尤毅",
+  "right": "**言萧凡**",
+  "where": "下 `[31:00]`",
+  "note": "以大屏 #048 实拍为准。"
+ },
+ {
+  "wrong": "RootOne",
+  "right": "**RouterOne**（云端网关）与 **RouterAgents**（本地工作台）",
+  "where": "下 `[41:18]`",
+  "note": "两款产品被混写成一个名字。"
+ },
+ {
+  "wrong": "Red 数据库 → 纪要「Redis」",
+  "right": "**RAG**（检索增强共享资源库）",
+  "where": "下 `[45:11]`",
+  "note": "飞书清听 rag；Redis 是摘要模型的二次脑补。"
+ },
+ {
+  "wrong": "DMO",
+  "right": "**BM25**",
+  "where": "下 `[45:11]`",
+  "note": "与飞书两处缩写交叉锁定，配合「向量引擎」构成混合检索。"
+ },
+ {
+  "wrong": "Growth Board / Global Code / Claude Code（Zack 段）",
+  "right": "**Grok Bot**",
+  "where": "下 `[54:11]`–`[01:10:06]`",
+  "note": "最危险的污染：纪要因此编造「用 Claude Code 搭 12 个 Bot」。"
+ },
+ {
+  "wrong": "珠海船长",
+  "right": "**出海船长**",
+  "where": "下 `[01:06:13]`",
+  "note": "Zack 的唯一入口 Bot。"
+ },
+ {
+  "wrong": "扎根计划笔记",
+  "right": "**公众号「扎克进化笔记」**",
+  "where": "下 `[53:18]`",
+  "note": "Zack 本人公众号。"
+ },
+ {
+  "wrong": "大几十美金的日均 → 纪要「日均销售额几十美金」",
+  "right": "**一个月 865 笔定金**",
+  "where": "上 `[56:25]`",
+  "note": "高危：数据严重失真，以飞书 `01:13:50` 为准。"
+ },
+ {
+  "wrong": "Team Starter / TikTok（众筹平台处）",
+  "right": "**Kickstarter**",
+  "where": "上 `[54:56]`",
+  "note": "会把渠道归因带偏。"
+ },
+ {
+  "wrong": "Skyline",
+  "right": "**OpenAI Skydive**",
+  "where": "上 `[51:56]`",
+  "note": "PolyBot 的对标对象。"
+ },
+ {
+  "wrong": "微软（Muse 背景）",
+  "right": "**Meta**",
+  "where": "上 `[34:20]`",
+  "note": "Muse 是 Meta 旗下产品。"
+ },
+ {
+  "wrong": "use 其实也挺节省的",
+  "right": "**缪斯有时候也挺蠢的**",
+  "where": "下 `[02:12:15]`",
+  "note": "高危：语义完全相反，以飞书 `03:36:56` 为准。"
+ },
+ {
+  "wrong": "平均大概有 6 个月左右",
+  "right": "**总共才一个月左右，还不到**",
+  "where": "下 `[33:49]`",
+  "note": "RouterAgents 开发周期，相差 6 倍。"
+ },
+ {
+  "wrong": "support table 的 API",
+  "right": "**PayPal 退款 API**",
+  "where": "下 `[08:41]`",
+  "note": "声智长图「Support Table API」的源头。"
+ },
+ {
+  "wrong": "true skill / 月影模型",
+  "right": "**秋之 skill / 越狱模型**",
+  "where": "下 `[02:03:31]` `[02:08:31]`",
+  "note": "声智长图两处幻觉的源头。"
+ },
+ {
+  "wrong": "周孝虎",
+  "right": "**朱啸虎**",
+  "where": "下 `[01:29:51]`",
+  "note": "Weilian 年初深圳 OpenClaw 活动请过的投资人。"
+ },
+ {
+  "wrong": "中澳馆的 space（飞书误听）",
+  "right": "**周二晚的 Space**",
+  "where": "钉钉下 `[02:18:18]` 纠正飞书 `03:42:35`",
+  "note": "钉钉反过来纠正飞书的一处。"
+ }
+]

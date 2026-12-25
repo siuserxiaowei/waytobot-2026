@@ -318,5 +318,215 @@
   "height": 480,
   "bytes": 95469,
   "alltuu": "直播补帧 #000"
+ },
+ {
+  "id": "latest_closing_group",
+  "chapter": "ch00",
+  "caption": "收尾大合影：全体嘉宾、共建者与志愿者在 WayToBOT 主舞台手持横幅同框，圣诞夜深圳站圆满收官",
+  "file": "assets/photos/latest_closing_group.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 89605,
+  "alltuu": "最新刷新 #006"
+ },
+ {
+  "id": "latest_closing_lineup",
+  "chapter": "ch00",
+  "caption": "收尾环节：十余位嘉宾与共建者在 WayToBOT 主视觉前横排合影（比耶/竖大拇指）",
+  "file": "assets/photos/latest_closing_lineup.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 86749,
+  "alltuu": "最新刷新 #011"
+ },
+ {
+  "id": "latest_selfie_onstage",
+  "chapter": "ch00",
+  "caption": "嘉宾与参会者台前自拍合影，背景「Personal Agent 大会 2026」",
+  "file": "assets/photos/latest_selfie_onstage.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 78399,
+  "alltuu": "最新刷新 #000"
+ },
+ {
+  "id": "latest_host",
+  "chapter": "ch00",
+  "caption": "大会主持人（深蓝马甲）手持话筒在台上串场，返场 Q&A 的主持人",
+  "file": "assets/photos/latest_host.jpg",
+  "width": 480,
+  "height": 720,
+  "bytes": 47797,
+  "alltuu": "最新刷新 #043"
+ },
+ {
+  "id": "latest_venue_wide",
+  "chapter": "ch00",
+  "caption": "高清现场全景：WayToBOT 全球首届 Personal Agent 大会主舞台与满场观众（稀土掘金 · XLab 共同呈现）",
+  "file": "assets/photos/latest_venue_wide.jpg",
+  "width": 719,
+  "height": 479,
+  "bytes": 74836,
+  "alltuu": "最新刷新 #122"
+ },
+ {
+  "id": "latest_venue_lasers",
+  "chapter": "ch00",
+  "caption": "灯光秀下的大中华希尔顿主会场：激光束打亮主屏，满座观众",
+  "file": "assets/photos/latest_venue_lasers.jpg",
+  "width": 719,
+  "height": 479,
+  "bytes": 83012,
+  "alltuu": "最新刷新 #123"
+ },
+ {
+  "id": "latest_checkin",
+  "chapter": "ch00",
+  "caption": "会场外签到与互动区：嘉宾领取物料、扫码入群，极客气氛拉满",
+  "file": "assets/photos/latest_checkin.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 96973,
+  "alltuu": "最新刷新 #126"
+ },
+ {
+  "id": "latest_xiaomu_qa_stage",
+  "chapter": "ch02",
+  "caption": "黄小木返场 Q&A：与主持人同台，大屏为《一个人与多 Bot 协同办公》嘉宾介绍页",
+  "file": "assets/photos/latest_xiaomu_qa_stage.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 92594,
+  "alltuu": "最新刷新 #042"
+ },
+ {
+  "id": "latest_xiaomu_roles",
+  "chapter": "ch02",
+  "caption": "黄小木讲解多 Bot 岗位地图：工作流 / 内容分发 / 方案 / 财务等岗位 Bot 各司其职",
+  "file": "assets/photos/latest_xiaomu_roles.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 56723,
+  "alltuu": "最新刷新 #040"
+ },
+ {
+  "id": "latest_xiaomu_finance_slide",
+  "chapter": "ch02",
+  "caption": "黄小木讲「财务室里一人一个本地 Bot」：财务同事工作场景大屏（催款函等场景）",
+  "file": "assets/photos/latest_xiaomu_finance_slide.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 47951,
+  "alltuu": "最新刷新 #115"
+ },
+ {
+  "id": "latest_xiaomu_local_ssh",
+  "chapter": "ch02",
+  "caption": "黄小木解答本地小主机选型：128G 统一内存跑 35B 模型，Bot 通过 SSH 连接、管理本地机器",
+  "file": "assets/photos/latest_xiaomu_local_ssh.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 46381,
+  "alltuu": "最新刷新 #117"
+ },
+ {
+  "id": "latest_muse_stage",
+  "chapter": "ch03",
+  "caption": "许嘉杰舞台全景：Muse（基于 Meta 平台的个人 AI Agent）介绍大屏",
+  "file": "assets/photos/latest_muse_stage.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 67986,
+  "alltuu": "最新刷新 #113"
+ },
+ {
+  "id": "latest_cybopal_screen",
+  "chapter": "ch04",
+  "caption": "吴林婉分享 CyboPal ONE「舒服地看」桌面大屏机器人，高清 PPT 全景",
+  "file": "assets/photos/latest_cybopal_screen.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 77715,
+  "alltuu": "最新刷新 #107"
+ },
+ {
+  "id": "latest_gefei_stage",
+  "chapter": "ch05",
+  "caption": "哥飞登台：《哥飞的非典型不高效 AI 使用指南》——一个浏览器，两个网页版，怎么干完五六个人的活",
+  "file": "assets/photos/latest_gefei_stage.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 73580,
+  "alltuu": "最新刷新 #101"
+ },
+ {
+  "id": "latest_router_audience",
+  "chapter": "ch06",
+  "caption": "言萧凡《从一只桌宠，到一支 24 小时 AI 团队》RouterAgents 大屏与满场听众全景",
+  "file": "assets/photos/latest_router_audience.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 86762,
+  "alltuu": "最新刷新 #093"
+ },
+ {
+  "id": "latest_zack_stage",
+  "chapter": "ch07",
+  "caption": "Zack（亚马逊电商·扎克进化笔记）登台全景：「在上一家公司 2 年做到 2 亿 GMV」开场大屏",
+  "file": "assets/photos/latest_zack_stage.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 88329,
+  "alltuu": "最新刷新 #091"
+ },
+ {
+  "id": "latest_zack_gmv",
+  "chapter": "ch07",
+  "caption": "Zack 近景：「在上一家公司 2 年…做到 2 亿 GMV」主讲瞬间",
+  "file": "assets/photos/latest_zack_gmv.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 48882,
+  "alltuu": "最新刷新 #089"
+ },
+ {
+  "id": "latest_weilian_clawdchat",
+  "chapter": "ch08",
+  "caption": "Weilian 讲虾聊 ClawdChat.cn：完全开放的 Agent 社交网络（私信、群聊、一起干活）全场景大屏",
+  "file": "assets/photos/latest_weilian_clawdchat.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 89868,
+  "alltuu": "最新刷新 #075"
+ },
+ {
+  "id": "latest_weilian_agent_between",
+  "chapter": "ch08",
+  "caption": "Weilian 近景：「我成了 Agent 之间的……」多 Agent 协作中人的角色反思",
+  "file": "assets/photos/latest_weilian_agent_between.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 52615,
+  "alltuu": "最新刷新 #060"
+ },
+ {
+  "id": "latest_weilian_step01",
+  "chapter": "ch08",
+  "caption": "Weilian 给听众的行动建议：01 先做虾聊最深度的用户，拿日常任务试，看看能省掉哪些步骤",
+  "file": "assets/photos/latest_weilian_step01.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 47774,
+  "alltuu": "最新刷新 #067"
+ },
+ {
+  "id": "latest_qa_host_weilian",
+  "chapter": "ch08",
+  "caption": "返场 Q&A：主持人与 Weilian 同台，手持手机宣读现场观众提问",
+  "file": "assets/photos/latest_qa_host_weilian.jpg",
+  "width": 720,
+  "height": 480,
+  "bytes": 69203,
+  "alltuu": "最新刷新 #045"
  }
 ]
